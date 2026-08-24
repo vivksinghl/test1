@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14-Day Descriptive Writing Coach</title>
+<style>
+:root{
+  --bg:#faf7f2; --card:#fffdf9; --ink:#231f1a; --muted:#6d6459; --line:#e2d9cb;
+  --accent:#9a4a1f; --accent-soft:#f3e5da; --kid:#1d6a5a; --kid-soft:#e0f0eb;
+  --col:#3a4a8f; --col-soft:#e4e7f6; --ok:#2c7a4b; --shadow:0 1px 2px rgba(60,40,20,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#171512; --card:#211e1a; --ink:#f0ece4; --muted:#a79c8d; --line:#3a342c;
+    --accent:#e0925f; --accent-soft:#37281d; --kid:#6fd0b6; --kid-soft:#16302a;
+    --col:#9fb0f0; --col-soft:#1d2340; --ok:#6fd08c; --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif;}
+h1,h2,h3,h4{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.25;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 80px}
+
+header.top{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:20}
+.top .wrap{padding-top:14px;padding-bottom:0}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.brand h1{font-size:20px;letter-spacing:-.01em}
+.brand .sub{color:var(--muted);font-size:13px;font-family:ui-sans-serif,system-ui,sans-serif}
+nav.tabs{display:flex;gap:2px;margin-top:12px;overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 12px;
+  cursor:pointer;color:var(--muted);white-space:nowrap;
+  font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px}
+nav.tabs button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+nav.tabs button:hover{color:var(--ink)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+.card>h2{font-size:17px;margin-bottom:4px}
+.card>h2 .num{color:var(--accent);font-variant-numeric:tabular-nums}
+.meta{color:var(--muted);font-size:13px;font-family:ui-sans-serif,system-ui,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spread{justify-content:space-between}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;
+  font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--line)}
+.btn.small{padding:5px 10px;font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;
+  font-family:ui-sans-serif,system-ui,sans-serif;border:1px solid var(--line);color:var(--muted)}
+.pill.kid{background:var(--kid-soft);color:var(--kid);border-color:transparent;font-weight:600}
+.pill.col{background:var(--col-soft);color:var(--col);border-color:transparent;font-weight:600}
+.pill.on{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+
+.lvl{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:12px 0}
+.lvl.kid{border-color:var(--kid)}
+.lvl.col{border-color:var(--col)}
+.lvl h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.prompt{font-size:17px}
+.quote{color:var(--muted);font-style:italic}
+.arrow{color:var(--accent);font-style:normal;padding:0 4px}
+
+ul.checks{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+ul.checks li{margin:3px 0}
+
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;
+  font-family:ui-sans-serif,system-ui,sans-serif}
+.clock{font-size:30px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;min-width:96px}
+.clock.done{color:var(--ok)}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;flex:1;min-width:120px}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+
+textarea{width:100%;min-height:110px;padding:11px;border:1px solid var(--line);border-radius:8px;
+  background:var(--bg);resize:vertical;line-height:1.6}
+input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+label.fld{display:block;margin:10px 0 4px;font-size:13px;color:var(--muted);
+  font-family:ui-sans-serif,system-ui,sans-serif}
+.saved{font-size:12px;color:var(--ok);font-family:ui-sans-serif,system-ui,sans-serif}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.daycell{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);cursor:pointer;text-align:left}
+.daycell:hover{border-color:var(--accent)}
+.daycell.on{border-color:var(--accent);background:var(--accent-soft)}
+.daycell .d{font-size:12px;color:var(--muted);font-family:ui-sans-serif,system-ui,sans-serif}
+.daycell .t{font-size:14px;font-family:ui-sans-serif,system-ui,sans-serif;margin-top:2px}
+.daycell .dots{margin-top:6px;font-size:12px;letter-spacing:2px}
+
+.wordcard{border:1px dashed var(--line);border-radius:10px;padding:16px;text-align:center;background:var(--bg)}
+.wordcard .w{font-size:34px;font-weight:600;letter-spacing:-.02em}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bank button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;
+  cursor:pointer;font-size:13px;font-family:ui-sans-serif,system-ui,sans-serif}
+.bank button:hover{border-color:var(--accent);color:var(--accent)}
+
+table.plan{width:100%;border-collapse:collapse;font-size:15px}
+table.plan th,table.plan td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+table.plan th{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12px;text-transform:uppercase;
+  letter-spacing:.06em;color:var(--muted)}
+table.plan td.n{color:var(--accent);font-variant-numeric:tabular-nums;width:38px}
+
+.note{background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:15px}
+.note b{font-family:ui-sans-serif,system-ui,sans-serif}
+hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0;
+  font-family:ui-sans-serif,system-ui,sans-serif}
+
+.packet .day{page-break-inside:avoid;break-inside:avoid}
+@media print{
+  header.top,nav.tabs,.noprint{display:none !important}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .card{border:1px solid #bbb;box-shadow:none;margin:10px 0;padding:12px;background:#fff}
+  .wrap{max-width:none;padding:0}
+  .packet .day{page-break-after:always}
+  .packet .day:last-child{page-break-after:auto}
+  .note{background:#f2f2f2}
+}
+</style>
+</head>
+<body>
+<header class="top noprint">
+  <div class="wrap">
+    <div class="brand">
+      <h1>14-Day Descriptive Writing Coach</h1>
+      <span class="sub">25–35 min a day &middot; works offline &middot; nothing to sign into</span>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+<main class="wrap" id="view"></main>
+<footer class="noprint">Everything is stored in this browser only. Print the packet if you would rather work on paper.</footer>
+<script>
+/* ---------------------------------------------------------------
+   DATA — every prompt, word, and example ships with the file so the
+   app runs with no network at all.
+   --------------------------------------------------------------- */
+
+const LEVELS = {
+  kid: {id:'kid', name:'6th grader', cls:'kid', label:'6th grade'},
+  col: {id:'col', name:'College-bound', cls:'col', label:'College level'}
+};
+
+/* Block 1 — the boring-word bank. Each word ships with a bland
+   sentence and a more exact version at both levels. */
+const WORDS = [
+  {w:'nice', bland:'The restaurant was nice.',
+   kid:'The restaurant was warm and crowded, and the whole room smelled like pizza.',
+   col:'The restaurant was cramped but lively, with conversations overlapping and the smell of garlic drifting from the open kitchen.'},
+  {w:'big', bland:'The dog was really big.',
+   kid:"Standing on four legs, the dog's head was almost level with the kitchen counter.",
+   col:"The dog stood high enough that its chin cleared the counter, and it turned around in the hallway the way a car turns in a driveway."},
+  {w:'good', bland:'The game was good.',
+   kid:'The game went to overtime and nobody sat down for the last four minutes.',
+   col:'The game stayed within one possession until the final minute, so the crowd never really sat down after halftime.'},
+  {w:'bad', bland:'The movie was bad.',
+   kid:'The movie had three endings and I checked the time during all of them.',
+   col:'The movie kept explaining what I had just watched, as if it did not trust me to have been paying attention.'},
+  {w:'weird', bland:'The house felt weird.',
+   kid:'Every room in the house was clean, and there was not one photo on any wall.',
+   col:'Nothing in the house was out of place, and that was the problem — no dishes, no mail, no sign anyone had used it that week.'},
+  {w:'small', bland:'The apartment was small.',
+   kid:'You could touch both walls of the kitchen at the same time.',
+   col:'The kitchen fit one person at a time, so whoever was cooking had to step into the hallway to let the other one past.'},
+  {w:'went', bland:'She went to the front of the room.',
+   kid:'She walked to the front of the room holding her paper with both hands.',
+   col:'She crossed to the front of the room, stopped a step short of the podium, and set her notes down without looking at them.'},
+  {w:'said', bland:'"Fine," he said.',
+   kid:'"Fine," he said, already halfway out the door.',
+   col:'"Fine," he said — one syllable, flat, delivered to the doorframe rather than to me.'},
+  {w:'happy', bland:'She was happy about the news.',
+   kid:'She read the message twice and then ran down the hall to tell my dad.',
+   col:'She read the message twice, said nothing, and then started calling people in an order she had clearly decided in advance.'},
+  {w:'sad', bland:'He looked sad.',
+   kid:'He kept his hood up and ate lunch facing the window.',
+   col:'He answered every question with the shortest true sentence available and left before anyone could ask a second one.'},
+  {w:'fun', bland:'The trip was fun.',
+   kid:'On the trip we ate dinner at 10pm and got sunburned on the same day.',
+   col:'The trip ran on no schedule at all, which meant late dinners, one genuinely bad decision about a hiking trail, and a lot of photographs of nothing.'},
+  {w:'boring', bland:'The class was boring.',
+   kid:'In class I counted the ceiling tiles twice and got a different number.',
+   col:'The class covered four slides in fifty minutes, and each slide was read aloud in the order it was written.'},
+  {w:'tired', bland:'I was tired.',
+   kid:'I fell asleep with my shoes on and the light still on.',
+   col:'I read the same paragraph three times, gave up, and woke at 2am with the laptop still open beside me.'},
+  {w:'angry', bland:'My brother got angry.',
+   kid:'My brother slammed his controller down and did not talk for an hour.',
+   col:'My brother stopped arguing mid-sentence, which in our family is louder than shouting.'},
+  {w:'scared', bland:'I was scared.',
+   kid:'I held the railing with both hands and would not look down.',
+   col:'I kept a hand on the railing the whole way up and made a point of narrating something, anything, so nobody would notice.'},
+  {w:'loud', bland:'The gym was loud.',
+   kid:'In the gym you had to shout to be heard by the person next to you.',
+   col:'The gym had that echo where every whistle arrived twice, and you gave up on conversation and used gestures instead.'},
+  {w:'old', bland:'The car was old.',
+   kid:'The car had tape on one mirror and you had to slam the passenger door twice.',
+   col:'The car had a cassette deck, a door that only latched on the second try, and a smell of hot dust whenever the heat came on.'},
+  {w:'hard', bland:'The test was hard.',
+   kid:'On the test I skipped four questions and came back to them at the end.',
+   col:'The test asked us to apply one idea to a case we had never seen, so the studying I had done was the wrong kind of studying.'},
+  {w:'stuff', bland:'There was stuff all over my desk.',
+   kid:'My desk had two half-charged chargers, a math worksheet, and a cup with dried-out markers.',
+   col:'The desk held a stack of graded work I had not looked at, three pens that did not write, and the charger I had spent a week accusing my sister of taking.'},
+  {w:'thing', bland:'The best thing about summer is the pool.',
+   kid:'The best part of summer is getting to the pool before anyone else and having the whole deep end.',
+   col:'What I actually like about summer is the hour before the pool fills up, when the water is still flat and nobody is talking.'},
+  {w:'really', bland:'It was really cold.',
+   kid:'It was cold enough that the puddles by the bus stop had crunchy edges.',
+   col:'It was cold in the way that makes your phone die at forty percent and your face stop working properly when you talk.'},
+  {w:'very', bland:'She was a very good teacher.',
+   kid:'She learned all our names in two days and never once read straight off the slides.',
+   col:'She graded essays with questions in the margin instead of corrections, which meant the revision was still mine to do.'},
+  {w:'cool', bland:'The concert was cool.',
+   kid:'At the concert the bass was so loud I could feel it in my chest.',
+   col:'The concert was one of those where the band stopped playing and let three thousand people finish the chorus without them.'},
+  {w:'a lot', bland:'A lot of people were there.',
+   kid:'The line went all the way around the building and past the parking lot.',
+   col:'The line reached the far end of the block, and the people at the back had brought chairs, which told you how long they expected to wait.'},
+  {w:'easy', bland:'The recipe was easy.',
+   kid:'The recipe had four ingredients and I did the whole thing without asking for help.',
+   col:'The recipe forgave everything — wrong pan, wrong heat, wrong order — and still came out the same.'},
+  {w:'new', bland:'I got new shoes.',
+   kid:'My new shoes squeaked on the gym floor and I would not walk through the mud in them.',
+   col:'The shoes were new enough that I took the long way around the puddle, which is not something I would normally think about.'}
+];
+
+/* Block 2 / 3 — the 14-day sequence. */
+const DAYS = [
+  {n:1, title:'Describe a room so I can picture it',
+   kid:"Describe your bedroom so I could draw it without ever seeing it. Start with what I'd notice first walking in, then work around the room.",
+   col:"Describe a room you spend real time in, so a reader can picture it AND get a sense of who uses it — without one sentence telling them what kind of person that is.",
+   coach:"Push for position ('to the left of the window', 'under the bed') and one comparison. Ban the words messy, clean, cozy, nice.",
+   speak:"Walk me through your whole morning today, from waking up to walking out the door.",
+   bland:["My room is messy.","There's a lot of stuff on my desk.","The room is pretty small."],
+   keep:true},
+
+  {n:2, title:'Describe a person without saying their personality',
+   kid:"Describe someone in our family without saying what they're like. Only what they do, what they wear, what they say, how they move.",
+   col:"Describe someone you know well using only observable behavior — hands, posture, habits, what they say when they enter a room. I should be able to name the trait you never named.",
+   coach:"Banned words: nice, funny, mean, smart, lazy, kind. At the end, guess the trait out loud. If you guess right, the description worked.",
+   speak:"Tell me about someone you spent time with this week — what they actually did and said, not what they're like.",
+   bland:["My grandma is really nice.","He's so funny.","She's always busy."]},
+
+  {n:3, title:'Describe a favorite meal using the senses',
+   kid:"Describe your favorite meal so that I get hungry. What does it look like, smell like, sound like, feel like in your mouth?",
+   col:"Describe a meal that matters to you. Use at least three senses, and let one detail carry why it matters — no sentence that explains the meaning.",
+   coach:"Sound and smell are the ones people skip. Ask for both by name. Temperature and texture count too.",
+   speak:"Describe the last thing you ate, in as much detail as you can, for a full minute.",
+   bland:["The food was really good.","The pizza was hot.","Dinner was fun."]},
+
+  {n:4, title:'Tell a funny or embarrassing event with specific details',
+   kid:"Tell me about a time something funny or embarrassing happened. Slow it down — what happened second by second? Who said what?",
+   col:"Tell a small embarrassing story in under 200 words. End on one concrete image, not on the lesson you learned.",
+   coach:"The trick is slowing down the three seconds that matter and cutting everything before them.",
+   speak:"What's the most embarrassing thing that's happened to you this year?",
+   bland:["It was so embarrassing.","Everyone laughed.","I felt really bad."]},
+
+  {n:5, title:'Describe a photograph without showing it',
+   kid:"Pick a photo on your phone. Don't show me. Describe it until I can draw it — then show me and see how close I got.",
+   col:"Describe a photograph in one paragraph: foreground, background, light, and the one detail a careless viewer would miss.",
+   coach:"Draw while they talk. What you can't draw is what they haven't described yet — say so, and let them fix it.",
+   speak:"Describe the last photo you took and why you took it.",
+   bland:["It's a picture of us at the beach.","Everyone looks happy.","It was a nice day."]},
+
+  {n:6, title:'Explain how to do something they know well',
+   kid:"Teach me something you know how to do — a game, a trick, a recipe — in steps clear enough that I could do it without you in the room.",
+   col:"Explain something you know well to someone with zero background. No jargon unless you define it in the same sentence. Include the step where beginners go wrong.",
+   coach:"Actually try to follow the instructions literally. Every place you get stuck is a missing detail, not a failure.",
+   speak:"Explain how to do something you're good at, out loud, in 90 seconds.",
+   bland:["First you just do the thing.","It's pretty easy once you get it.","Then it works."]},
+
+  {n:7, title:'Tell the story of your week in 2 minutes',
+   kid:"Tell me your whole week in 2 minutes — but only the parts that have a picture in them.",
+   col:"Summarize your week in 2 minutes: three moments, each with one specific detail, and a closing sentence about what the week added up to.",
+   coach:"Time it. When they run out of week before they run out of time, that's the cue to add detail rather than more events.",
+   speak:"What are the three things you'll actually remember about this week?",
+   bland:["This week was busy.","Nothing much happened.","School was fine."]},
+
+  {n:8, title:'Describe a place you love or hate',
+   kid:"Describe a place you love OR a place you hate. Make me feel the same way — without saying 'I love it' or 'I hate it'.",
+   col:"Describe a place you have strong feelings about using only sensory detail. The reader should arrive at your feeling on their own.",
+   coach:"When they finish, say what you think they feel about the place. If you're wrong, the detail was doing less work than they thought.",
+   speak:"Where do you go when you want to be left alone? Describe it.",
+   bland:["I hate the dentist's office.","The park is nice.","It's really boring there."]},
+
+  {n:9, title:'Describe a disagreement from both sides',
+   kid:"Tell me about a disagreement you had. First your side. Then tell it again the way the other person would tell it.",
+   col:"Reconstruct a disagreement in two paragraphs — yours, then the strongest honest version of the other side. The second one has to be persuasive, not a straw man.",
+   coach:"The second version is the whole exercise. If it sounds ridiculous, it isn't finished.",
+   speak:"Argue for something you disagree with, for 60 seconds, as convincingly as you can.",
+   bland:["They were being unfair.","It wasn't my fault.","We argued about chores."]},
+
+  {n:10, title:"Describe an object without naming it — I'll guess",
+   kid:"I'll give you an object. Describe it without saying its name or what it's for. I get three guesses.",
+   col:"Describe an object in five sentences without naming it. You may not mention what it's used for until the final sentence.",
+   coach:"Use the object generator below. Shape, weight, material, sound, and wear-and-tear are the useful angles.",
+   speak:"Pick something in this room and describe it until I can name it.",
+   bland:["It's a thing you use.","It's kind of small.","It's made of metal."]},
+
+  {n:11, title:'Explain an opinion and give a concrete example',
+   kid:"Tell me an opinion you have, and then one real thing that happened that proves it.",
+   col:"Claim, explanation, specific example, significance — four moves, in order, on a question you actually care about. Use the scaffold below.",
+   coach:"This is the day that pays off in essays, interviews, and emails. The example has to be one specific instance, not a category of instances.",
+   speak:"Tell me something you believe that most people your age don't, and why.",
+   bland:["School starts too early.","Social media is bad for people.","That movie was overrated."]},
+
+  {n:12, title:'Turn a boring paragraph into a vivid one',
+   kid:"Here's a flat paragraph. Rewrite it so someone can picture it. You can invent details — just make them specific.",
+   col:"Revise the paragraph below. Keep its meaning; replace every abstraction with something observable. Aim for fewer words, not more.",
+   coach:"Count adjectives before and after. Good revisions usually have fewer adjectives and more nouns and verbs.",
+   speak:"Read your rewrite out loud. Anything you stumble over is a sentence that needs fixing.",
+   bland:["It was a good day overall.","The event was well attended.","The food situation was fine."]},
+
+  {n:13, title:'Tell a 3-minute story with a beginning, middle, and end',
+   kid:"Tell a 3-minute story about something that actually happened. Beginning, middle, end — and at least three details only you would know.",
+   col:"Tell a 3-minute story where the ending changes how the beginning reads. No summary at the end; let the last image do the work.",
+   coach:"Time it out loud first, then write. Stories that die usually died in the middle — ask what changed between the start and the end.",
+   speak:"Tell me a story about your family that gets told more than once.",
+   bland:["Then a bunch of stuff happened.","It was a crazy day.","And that's basically the whole story."]},
+
+  {n:14, title:'Repeat Day 1 and compare',
+   kid:"Describe the same room you described on Day 1. Don't reread the old one until you're done.",
+   col:"Describe the same room you described on Day 1 — same constraints, no rereading first. Then compare them line by line.",
+   coach:"Read both out loud, Day 1 first. Ask them to point at three specific places where the new one is more exact. That naming is what makes it stick.",
+   speak:"What's one thing you notice now that you wouldn't have noticed two weeks ago?",
+   bland:["It's better now.","I added more detail.","The second one is longer."],
+   compare:true}
+];
+
+/* Block 3 — extra speaking questions to draw from any day. */
+const SPEAK = [
+  "What was the most annoying thing that happened this week?",
+  "What's the best thing you ate in the last month?",
+  "Describe the last place you waited a long time.",
+  "What's something you're good at that people don't know about?",
+  "Tell me about a time you were completely wrong about something.",
+  "What's the worst weather you've ever been out in?",
+  "Describe your walk or ride to school.",
+  "What's a rule in this house you'd change, and what would happen if you did?",
+  "Tell me about someone who made this week better.",
+  "What's the last thing that made you laugh out loud?",
+  "Describe a room in the house you never go into.",
+  "What did you do the last time you had a whole free afternoon?",
+  "What's the most useless thing you own and why do you keep it?",
+  "Describe a sound you hear every day and never think about.",
+  "Tell me about a time you had to wait for news.",
+  "What's something you used to believe when you were little?",
+  "Describe the busiest place you've been this year.",
+  "What's a small thing that went right today?",
+  "Tell me about a time you got lost.",
+  "Describe the last thing you built, fixed, or made.",
+  "What's a game or hobby you'd defend to someone who thinks it's dumb?",
+  "Tell me about the last argument you watched other people have.",
+  "What's a smell that takes you somewhere else?",
+  "Describe a person you saw today but don't know."
+];
+
+/* Day 10 — guess-the-object bank. */
+const OBJECTS = [
+  'a house key','a stapler','an umbrella','a bicycle helmet','a paper clip','a shoelace',
+  'a light switch','a garden hose','a pencil sharpener','an ice cube tray','a doorbell',
+  'a zipper','a stack of coins','a rubber band','a toothbrush','a set of car keys',
+  'a laptop charger','a can opener','a park bench','a stop sign','a shopping cart',
+  'a mailbox','a ceiling fan','a pair of scissors','a basketball','a hairbrush','a candle',
+  'a wristwatch','a spiral notebook','a fire hydrant','a vending machine','a stair railing',
+  'a screen door','a milk carton','a set of headphones','a broom','a dog leash','a suitcase',
+  'a traffic cone','a soap dispenser'
+];
+
+/* Day 12 — flat paragraphs to revise. */
+const FLAT = {
+  kid:[
+    "Yesterday was a pretty good day. We went to my friend's house and hung out for a while. There was food and it was nice. Then we played some games and it was fun. After that we went home and I was tired.",
+    "Our field trip was fine. We went on a bus and it took a long time. When we got there we looked at a bunch of stuff. Some of it was interesting and some of it was boring. Then we ate lunch and came back.",
+    "My weekend was okay. I woke up late and did some things around the house. Later my cousin came over and we did stuff outside. It was hot. We had dinner and then everyone went home."
+  ],
+  col:[
+    "The event was well attended and generally successful. There were a number of speakers, some of whom were quite good. The venue was appropriate for the size of the crowd, and the food was fine. Overall, people seemed to enjoy themselves and the feedback was positive.",
+    "My summer job was a valuable experience. I learned a lot about working with people and managing my time. The work itself was sometimes difficult but I was able to handle it. By the end I felt much more confident than I did at the beginning.",
+    "The neighborhood has changed considerably over the past few years. Many of the older businesses are gone and new ones have taken their place. Some people are happy about this and others are not. It is a very different place than it used to be."
+  ]
+};
+
+/* Day 11 — the college scaffold. */
+const SCAFFOLD = [
+  {k:'claim', label:'Claim', hint:'One sentence. What you actually think.',
+   ex:'Moving away to college will force me to become more independent.'},
+  {k:'expl', label:'Explanation', hint:'Why that is true — the mechanism, not a restatement.',
+   ex:'At home, I rarely think about planning meals, managing appointments, or organizing a week by myself.'},
+  {k:'ex', label:'Specific example', hint:'One instance. A date, a place, a name, a number.',
+   ex:'In college, those small responsibilities will suddenly be mine — nobody is going to notice that I have not eaten a vegetable since Tuesday.'},
+  {k:'sig', label:'Significance', hint:'So what? What changes because this is true?',
+   ex:'That change is exciting, but it also means I will have to become much more deliberate about how I use my time.'}
+];
+
+const BLOCKS = [
+  {k:'b1', min:5,  title:"Don't say the boring word",  sub:'Replace one ordinary word with something exact.'},
+  {k:'b2', min:10, title:'Describe one real thing',    sub:"Describe it so someone who wasn't there can picture it."},
+  {k:'b3', min:10, title:'Speak first, then write',    sub:'60–90 seconds out loud, three more details, then one paragraph.'},
+  {k:'b4', min:5,  title:'Upgrade three sentences',    sub:"Make three bland sentences precise. Don't rewrite the whole thing."}
+];
+
+const SENSES = [
+  'What did it look like?',
+  'What did it sound, smell, or feel like?',
+  'What exactly happened?',
+  'What made it different from every other one of these?',
+  'What comparison would help someone picture it?'
+];
+</script>
+<script>
+/* ---------------------------------------------------------------
+   STATE — one localStorage key, no accounts, no network.
+   --------------------------------------------------------------- */
+const KEY = 'dwc.v1';
+const blank = () => ({names:{kid:'6th grader', col:'College-bound'}, day:1, level:'kid', entries:{}, done:{}});
+let S = blank();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch(e){}
+let saveTimer = null;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }, 200);
+}
+const get = (k, d='') => (S.entries[k] === undefined ? d : S.entries[k]);
+const set = (k, v) => { S.entries[k] = v; save(); };
+const day = () => DAYS[S.day - 1];
+const lvl = () => LEVELS[S.level];
+const other = () => LEVELS[S.level === 'kid' ? 'col' : 'kid'];
+const dk = (suffix) => `d${S.day}.${S.level}.${suffix}`;   // per day + learner
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* Deterministic pick so a day opens with the same word/question each
+   time, while the shuffle buttons walk forward through the list. */
+function pick(list, k, offset){
+  const n = Number(get('rot.' + k, 0)) + (offset || 0);
+  return list[((S.day - 1) * 3 + n) % list.length];
+}
+function rotate(k){ set('rot.' + k, Number(get('rot.' + k, 0)) + 1); }
+
+/* ---------------------------------------------------------------
+   TIMERS — one countdown per block, audible finish, no assets.
+   --------------------------------------------------------------- */
+const timers = {};
+function tick(k){
+  const t = timers[k];
+  if (!t || !t.running) return;
+  t.left = Math.max(0, t.total - Math.round((Date.now() - t.startedAt) / 1000));
+  paintTimer(k);
+  if (t.left === 0){ t.running = false; clearInterval(t.iv); beep(); }
+}
+function paintTimer(k){
+  const t = timers[k], box = document.querySelector(`[data-clock="${k}"]`);
+  if (!t || !box) return;
+  const m = Math.floor(t.left / 60), s = t.left % 60;
+  box.textContent = `${m}:${String(s).padStart(2, '0')}`;
+  box.classList.toggle('done', t.left === 0);
+  const bar = document.querySelector(`[data-bar="${k}"]`);
+  if (bar) bar.style.width = (100 * (1 - t.left / t.total)) + '%';
+  const btn = document.querySelector(`[data-tbtn="${k}"]`);
+  if (btn) btn.textContent = t.running ? 'Pause' : (t.left === t.total ? 'Start' : 'Resume');
+}
+function toggleTimer(k, secs){
+  const t = timers[k] || (timers[k] = {total:secs, left:secs, running:false, iv:null});
+  if (t.running){
+    t.running = false; clearInterval(t.iv);
+  } else {
+    if (t.left === 0) t.left = t.total;
+    t.startedAt = Date.now() - (t.total - t.left) * 1000;
+    t.running = true; clearInterval(t.iv); t.iv = setInterval(() => tick(k), 250);
+  }
+  paintTimer(k);
+}
+function resetTimer(k){
+  const t = timers[k]; if (!t) return;
+  t.running = false; clearInterval(t.iv); t.left = t.total; paintTimer(k);
+}
+function beep(){
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = 660; o.connect(g); g.connect(ctx.destination);
+    g.gain.setValueAtTime(.001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.25, ctx.currentTime + .02);
+    g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + .9);
+    o.start(); o.stop(ctx.currentTime + 1);
+  } catch(e){}
+}
+function timerHTML(k, mins){
+  timers[k] = timers[k] || {total:mins * 60, left:mins * 60, running:false, iv:null};
+  const t = timers[k], m = Math.floor(t.left / 60), s = t.left % 60;
+  return `<div class="timer noprint">
+    <span class="clock" data-clock="${k}">${m}:${String(s).padStart(2,'0')}</span>
+    <button class="btn small" data-tbtn="${k}" onclick="toggleTimer('${k}',${mins * 60})">${t.running ? 'Pause' : 'Start'}</button>
+    <button class="btn ghost small" onclick="resetTimer('${k}')">Reset</button>
+    <span class="bar"><i data-bar="${k}" style="width:${100 * (1 - t.left / t.total)}%"></i></span>
+  </div>`;
+}
+
+/* ---------------------------------------------------------------
+   SHARED BITS
+   --------------------------------------------------------------- */
+function field(k, ph, min){
+  return `<textarea placeholder="${esc(ph)}" ${min ? `style="min-height:${min}px"` : ''}
+    oninput="set('${k}', this.value); flash(this)">${esc(get(k))}</textarea>`;
+}
+function line(k, ph){
+  return `<input type="text" placeholder="${esc(ph || '')}" value="${esc(get(k))}"
+    oninput="set('${k}', this.value); flash(this)">`;
+}
+let flashTimer = null;
+function flash(el){
+  const tag = el.parentNode.querySelector('.saved');
+  if (!tag) return;
+  tag.textContent = 'saved';
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => { tag.textContent = ''; }, 1200);
+}
+function words(s){ return (String(s).trim().match(/\S+/g) || []).length; }
+function blockHead(b, extra){
+  return `<h2><span class="num">${b.min} min</span> &middot; ${esc(b.title)}</h2>
+    <div class="meta">${esc(b.sub)}${extra ? ' ' + extra : ''}</div>`;
+}
+
+/* ---------------------------------------------------------------
+   VIEW: TODAY
+   --------------------------------------------------------------- */
+function viewToday(){
+  const d = day(), L = lvl(), O = other();
+  const doneKey = `d${S.day}.${S.level}`;
+  const h = [];
+
+  h.push(`<div class="card">
+    <div class="row spread">
+      <div>
+        <h2>Day ${d.n} of 14 &middot; ${esc(d.title)}</h2>
+        <div class="meta">Working with <b>${esc(S.names[L.id])}</b> &middot; ${L.label}</div>
+      </div>
+      <div class="row noprint">
+        <button class="btn ghost small" onclick="go(${Math.max(1, S.day - 1)})">&larr; Prev</button>
+        <button class="btn ghost small" onclick="go(${Math.min(14, S.day + 1)})">Next &rarr;</button>
+      </div>
+    </div>
+    <div class="row noprint" style="margin-top:12px">
+      <span class="meta">Learner:</span>
+      ${Object.values(LEVELS).map(x => `<button class="pill ${S.level === x.id ? x.cls : ''}"
+        style="cursor:pointer" onclick="setLevel('${x.id}')">${esc(S.names[x.id])}</button>`).join('')}
+      <span style="flex:1"></span>
+      <button class="btn ${S.done[doneKey] ? '' : 'ghost'} small" onclick="toggleDone('${doneKey}')">
+        ${S.done[doneKey] ? '✓ Day done' : 'Mark day done'}</button>
+    </div>
+    <div class="note" style="margin-top:14px"><b>Coach:</b> ${esc(d.coach)}</div>
+  </div>`);
+
+  /* --- Block 1 ------------------------------------------------ */
+  const W = pick(WORDS, 'word', 0);
+  h.push(`<div class="card">
+    ${blockHead(BLOCKS[0])}
+    <div class="wordcard" style="margin-top:12px">
+      <div class="meta">Don't say</div>
+      <div class="w">${esc(W.w)}</div>
+    </div>
+    <div class="lvl ${L.cls}" style="margin-top:14px">
+      <h4>Bland</h4>
+      <div class="quote">&ldquo;${esc(W.bland)}&rdquo;</div>
+      <label class="fld">Say it again, but exact. <span class="saved"></span></label>
+      ${field(dk('w.' + W.w), 'Replace the word with something specific enough to picture...', 70)}
+      <details class="noprint" style="margin-top:8px">
+        <summary class="meta" style="cursor:pointer">Show a ${L.label.toLowerCase()} example</summary>
+        <div style="margin-top:6px">${esc(W[L.id])}</div>
+        <div class="meta" style="margin-top:6px">${esc(O.label)}: ${esc(W[O.id])}</div>
+      </details>
+    </div>
+    <div class="row noprint" style="margin-top:6px">
+      <button class="btn ghost small" onclick="rotate('word'); render()">Another word</button>
+      <span class="meta">or pick one:</span>
+    </div>
+    <div class="bank noprint">${WORDS.map(x =>
+      `<button onclick="jumpWord('${esc(x.w)}')">${esc(x.w)}</button>`).join('')}</div>
+    ${timerHTML('b1.' + S.day, 5)}
+  </div>`);
+
+  /* --- Block 2 ------------------------------------------------ */
+  h.push(`<div class="card">
+    ${blockHead(BLOCKS[1])}
+    <div class="lvl ${L.cls}">
+      <h4>${esc(L.label)} &middot; ${esc(S.names[L.id])}</h4>
+      <div class="prompt">${esc(d[L.id])}</div>
+    </div>
+    ${dayExtra(d, L)}
+    <ul class="checks">${SENSES.map(q => `<li>${esc(q)}</li>`).join('')}</ul>
+    <label class="fld">Notes or the description itself <span class="saved"></span></label>
+    ${field(dk('describe'), 'Write it here, or keep it out loud and jot the details that landed...', 130)}
+    <details class="noprint" style="margin-top:10px">
+      <summary class="meta" style="cursor:pointer">Show the ${esc(O.label.toLowerCase())} version of today's prompt</summary>
+      <div class="lvl ${O.cls}" style="margin-top:8px"><div>${esc(d[O.id])}</div></div>
+    </details>
+    ${timerHTML('b2.' + S.day, 10)}
+  </div>`);
+
+  /* --- Block 3 ------------------------------------------------ */
+  const q = pick(SPEAK, 'speak', 0);
+  h.push(`<div class="card">
+    ${blockHead(BLOCKS[2])}
+    <div class="lvl ${L.cls}" style="margin-top:10px">
+      <h4>Today's question</h4>
+      <div class="prompt">${esc(d.speak)}</div>
+    </div>
+    <div class="meta" style="margin-top:8px">Spare question: &ldquo;${esc(q)}&rdquo;
+      <button class="btn ghost small noprint" onclick="rotate('speak'); render()">Another</button></div>
+    <ol class="checks" style="list-style:decimal;margin-top:10px">
+      <li>They talk for 60&ndash;90 seconds without stopping. Don't correct anything.</li>
+      <li>Then: &ldquo;Now tell me again, but give me three details you left out.&rdquo;</li>
+      <li>They write one paragraph from what they just said.</li>
+    </ol>
+    ${timerHTML('b3.' + S.day, 10)}
+    <label class="fld">The three details they added the second time <span class="saved"></span></label>
+    ${line(dk('three'))}
+    <label class="fld">The paragraph <span class="saved"></span>
+      <span class="meta" id="wc">${words(get(dk('para')))} words</span></label>
+    <textarea placeholder="One paragraph, written from what they just said out loud..." style="min-height:150px"
+      oninput="set('${dk('para')}', this.value); flash(this); document.getElementById('wc').textContent = words(this.value) + ' words'">${esc(get(dk('para')))}</textarea>
+  </div>`);
+
+  /* --- Block 4 ------------------------------------------------ */
+  h.push(`<div class="card">
+    ${blockHead(BLOCKS[3])}
+    <div class="note" style="margin-top:10px">Pull three sentences from the paragraph above if you can &mdash;
+      the ones below are backups. Fix the three sentences only; leave the rest alone.</div>
+    ${[0,1,2].map(i => `<div class="lvl ${L.cls}" style="margin-top:14px">
+      <h4>Sentence ${i + 1}</h4>
+      ${line(setDefault(dk('bland' + i), d.bland[i]), 'Bland sentence')}
+      <label class="fld">More exact <span class="saved"></span></label>
+      ${line(dk('fix' + i), 'Same sentence, but I can picture it')}
+    </div>`).join('')}
+    ${timerHTML('b4.' + S.day, 5)}
+  </div>`);
+
+  if (d.compare) h.push(compareCard());
+
+  h.push(`<div class="card noprint">
+    <h2>The one rule for both of them</h2>
+    <div style="margin-top:6px">Thesaurus words are not the goal. &ldquo;The sunset was extraordinarily
+      magnificent&rdquo; is not descriptive. &ldquo;The bottom of the sky turned orange while the clouds above it
+      stayed dark gray&rdquo; is.</div>
+  </div>`);
+
+  return h.join('');
+}
+
+function setDefault(k, v){ if (S.entries[k] === undefined){ S.entries[k] = v; save(); } return k; }
+
+function dayExtra(d, L){
+  if (d.n === 10){
+    const o = pick(OBJECTS, 'obj', 0);
+    return `<div class="note" style="margin-top:10px">
+      <b>Object:</b> ${esc(o)}
+      <button class="btn ghost small noprint" onclick="rotate('obj'); render()">Another object</button>
+      <div class="meta" style="margin-top:6px">Don't let the guesser see this. Shape, weight, material, sound, and wear are the useful angles.</div>
+    </div>`;
+  }
+  if (d.n === 12){
+    const p = pick(FLAT[L.id], 'flat', 0);
+    return `<div class="note" style="margin-top:10px">
+      <b>Paragraph to fix:</b>
+      <button class="btn ghost small noprint" onclick="rotate('flat'); render()">Another paragraph</button>
+      <div class="quote" style="margin-top:6px">${esc(p)}</div>
+    </div>`;
+  }
+  if (d.n === 11 && L.id === 'col'){
+    return `<div style="margin-top:12px">
+      <div class="meta">Claim &rarr; explanation &rarr; specific example &rarr; significance</div>
+      ${SCAFFOLD.map(s => `<label class="fld"><b>${esc(s.label)}</b> &mdash; ${esc(s.hint)} <span class="saved"></span></label>
+        ${line(dk('sc.' + s.k), s.ex)}`).join('')}
+      <details class="noprint" style="margin-top:8px">
+        <summary class="meta" style="cursor:pointer">Show the worked example</summary>
+        <div class="quote" style="margin-top:6px">&ldquo;Moving away to college will be difficult because it is a big change.&rdquo;</div>
+        <div style="margin-top:6px">${SCAFFOLD.map(s => esc(s.ex)).join(' ')}</div>
+      </details>
+    </div>`;
+  }
+  if (d.n === 11 && L.id === 'kid'){
+    return `<div style="margin-top:12px">
+      <label class="fld">The opinion <span class="saved"></span></label>${line(dk('op'))}
+      <label class="fld">One real time that proves it <span class="saved"></span></label>${line(dk('opex'))}
+    </div>`;
+  }
+  return '';
+}
+
+function compareCard(){
+  const now = get(`d14.${S.level}.describe`), then = get(`d1.${S.level}.describe`);
+  return `<div class="card">
+    <h2>Day 1 vs Day 14</h2>
+    <div class="meta">Read Day 1 out loud first. Then have them point at three places the new one is more exact.</div>
+    <div class="lvl" style="margin-top:12px"><h4>Day 1</h4>
+      <div class="quote">${then ? esc(then) : 'Nothing saved for Day 1 with this learner &mdash; use the paper copy if you wrote it out.'}</div>
+      <div class="meta">${words(then)} words</div></div>
+    <div class="lvl ${lvl().cls}"><h4>Day 14</h4>
+      <div>${now ? esc(now) : '&mdash;'}</div>
+      <div class="meta">${words(now)} words</div></div>
+    <label class="fld">Three places it got sharper <span class="saved"></span></label>
+    ${field(dk('compare'), '1.\n2.\n3.', 90)}
+  </div>`;
+}
+
+/* ---------------------------------------------------------------
+   VIEW: 14-DAY PLAN
+   --------------------------------------------------------------- */
+function viewPlan(){
+  const cells = DAYS.map(d => {
+    const dots = ['kid','col'].map(l => S.done[`d${d.n}.${l}`] ? '●' : '○').join(' ');
+    return `<button class="daycell ${S.day === d.n ? 'on' : ''}" onclick="go(${d.n}, 'today')">
+      <div class="d">Day ${d.n}</div><div class="t">${esc(d.title)}</div>
+      <div class="dots" style="color:var(--accent)">${dots}</div></button>`;
+  }).join('');
+  return `<div class="card">
+    <h2>The 14 days</h2>
+    <div class="meta">25&ndash;35 minutes a day, some of it together. Filled dots mean the day is
+      marked done &mdash; first for ${esc(S.names.kid)}, second for ${esc(S.names.col)}.</div>
+    <div class="grid" style="margin-top:14px">${cells}</div>
+  </div>
+  <div class="card">
+    <h2>Every day, the same four blocks</h2>
+    <table class="plan"><tbody>
+      ${BLOCKS.map(b => `<tr><td class="n">${b.min}</td><td><b>${esc(b.title)}</b><br>
+        <span class="meta">${esc(b.sub)}</span></td></tr>`).join('')}
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h2>Running it with two kids at once</h2>
+    <div class="lvl kid"><h4>${esc(S.names.kid)}</h4>
+      Keep it playful. Guess-the-object, describing photos, storytelling, and
+      &ldquo;make this boring sentence interesting&rdquo; are the ones that work. Do not correct grammar while
+      they are talking &mdash; you are building fluency and detail first.</div>
+    <div class="lvl col"><h4>${esc(S.names.col)}</h4>
+      Weight the time toward claim &rarr; explanation &rarr; specific example &rarr; significance. That is the
+      move that carries into papers, class discussion, email, interviews, and presentations. Day 11 has the
+      scaffold; use it on other days too once it clicks.</div>
+  </div>`;
+}
+
+/* ---------------------------------------------------------------
+   VIEW: WORD BANK
+   --------------------------------------------------------------- */
+function viewWords(){
+  return `<div class="card">
+    <h2>The boring-word bank</h2>
+    <div class="meta">${WORDS.length} words, each with a bland sentence and a more exact version at both levels.
+      Use one a day, or hand the list over and let them pick.</div>
+  </div>
+  ${WORDS.map(x => `<div class="card">
+    <h2>${esc(x.w)}</h2>
+    <div class="quote" style="margin-top:6px">&ldquo;${esc(x.bland)}&rdquo;</div>
+    <div class="lvl kid"><h4>${esc(LEVELS.kid.label)}</h4>${esc(x.kid)}</div>
+    <div class="lvl col"><h4>${esc(LEVELS.col.label)}</h4>${esc(x.col)}</div>
+  </div>`).join('')}
+  <div class="card">
+    <h2>Speaking questions</h2>
+    <ul class="checks" style="color:var(--ink)">${SPEAK.map(q => `<li>${esc(q)}</li>`).join('')}</ul>
+  </div>
+  <div class="card">
+    <h2>Objects for guess-the-object</h2>
+    <div class="bank">${OBJECTS.map(o => `<span class="pill">${esc(o)}</span>`).join('')}</div>
+  </div>`;
+}
+
+/* ---------------------------------------------------------------
+   VIEW: PRINT PACKET
+   --------------------------------------------------------------- */
+function viewPacket(){
+  const days = DAYS.map(d => {
+    const w = WORDS[(d.n * 3) % WORDS.length];
+    return `<div class="card day">
+      <h2><span class="num">Day ${d.n}</span> &middot; ${esc(d.title)}</h2>
+      <div class="meta">25&ndash;35 minutes &middot; 5 + 10 + 10 + 5</div>
+      <div class="lvl"><h4>1 &middot; 5 min &middot; Don't say the boring word</h4>
+        Today's word: <b>${esc(w.w)}</b>. Bland: &ldquo;${esc(w.bland)}&rdquo;
+        <div class="meta" style="margin-top:4px">Both of them replace it. Compare the two versions out loud.</div></div>
+      <div class="lvl kid"><h4>2 &middot; 10 min &middot; ${esc(LEVELS.kid.label)}</h4>${esc(d.kid)}</div>
+      <div class="lvl col"><h4>2 &middot; 10 min &middot; ${esc(LEVELS.col.label)}</h4>${esc(d.col)}</div>
+      <div class="lvl"><h4>3 &middot; 10 min &middot; Speak first, then write</h4>
+        &ldquo;${esc(d.speak)}&rdquo;
+        <div class="meta" style="margin-top:4px">60&ndash;90 seconds out loud &rarr; &ldquo;three details you left
+          out&rdquo; &rarr; one written paragraph.</div></div>
+      <div class="lvl"><h4>4 &middot; 5 min &middot; Upgrade three sentences</h4>
+        <ol class="checks" style="list-style:decimal;color:var(--ink)">${d.bland.map(b => `<li>${esc(b)}</li>`).join('')}</ol></div>
+      <div class="note" style="margin-top:12px"><b>Coach:</b> ${esc(d.coach)}</div>
+    </div>`;
+  }).join('');
+  return `<div class="card noprint">
+    <div class="row spread">
+      <div><h2>Printable 14-day packet</h2>
+        <div class="meta">Both levels on every page, one day per sheet. Hand it over in the morning and put the
+          screen away.</div></div>
+      <button class="btn" onclick="window.print()">Print</button>
+    </div>
+  </div>
+  <div class="packet">
+    <div class="card day">
+      <h2>14 Days of Descriptive Writing</h2>
+      <div class="meta">25&ndash;35 minutes a day &middot; ${esc(S.names.kid)} and ${esc(S.names.col)}</div>
+      <div style="margin-top:10px">Same four blocks every day, at two levels. Do part of it together.</div>
+      <table class="plan" style="margin-top:12px"><tbody>
+        ${BLOCKS.map(b => `<tr><td class="n">${b.min}</td><td><b>${esc(b.title)}</b><br>
+          <span class="meta">${esc(b.sub)}</span></td></tr>`).join('')}
+      </tbody></table>
+      <div class="lvl" style="margin-top:14px"><h4>Ask these five questions all fourteen days</h4>
+        <ul class="checks" style="color:var(--ink)">${SENSES.map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>
+      <div class="note" style="margin-top:12px"><b>The one rule:</b> thesaurus vocabulary is not the goal.
+        &ldquo;The sunset was extraordinarily magnificent&rdquo; is not descriptive.
+        &ldquo;The bottom of the sky turned orange while the clouds above it stayed dark gray&rdquo; is.</div>
+      <div class="lvl kid" style="margin-top:12px"><h4>For ${esc(S.names.kid)}</h4>
+        Keep it playful and do not correct grammar mid-sentence. Fluency and detail first.</div>
+      <div class="lvl col"><h4>For ${esc(S.names.col)}</h4>
+        Push claim &rarr; explanation &rarr; specific example &rarr; significance. That expansion is what college
+        papers, discussions, emails, and interviews all ask for.</div>
+      <table class="plan" style="margin-top:14px">
+        <thead><tr><th>Day</th><th>Challenge</th><th>Done</th></tr></thead>
+        <tbody>${DAYS.map(d => `<tr><td class="n">${d.n}</td><td>${esc(d.title)}</td><td>&#9744; &#9744;</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    ${days}
+  </div>`;
+}
+
+/* ---------------------------------------------------------------
+   VIEW: PROGRESS
+   --------------------------------------------------------------- */
+function viewProgress(){
+  const rows = Object.values(LEVELS).map(L => {
+    const done = DAYS.filter(d => S.done[`d${d.n}.${L.id}`]).length;
+    const written = DAYS.reduce((n, d) => n + words(get(`d${d.n}.${L.id}.para`)) + words(get(`d${d.n}.${L.id}.describe`)), 0);
+    return `<tr><td><span class="pill ${L.cls}">${esc(S.names[L.id])}</span></td>
+      <td>${done} / 14 days</td><td>${written} words written</td></tr>`;
+  }).join('');
+  const work = DAYS.map(d => {
+    const p = get(`d${d.n}.${S.level}.para`), desc = get(`d${d.n}.${S.level}.describe`);
+    if (!p && !desc) return '';
+    return `<div class="lvl ${lvl().cls}"><h4>Day ${d.n} &middot; ${esc(d.title)}</h4>
+      ${desc ? `<div style="white-space:pre-wrap">${esc(desc)}</div>` : ''}
+      ${p ? `<div style="white-space:pre-wrap;margin-top:6px">${esc(p)}</div>` : ''}</div>`;
+  }).join('');
+  return `<div class="card">
+    <h2>Progress</h2>
+    <table class="plan" style="margin-top:10px"><tbody>${rows}</tbody></table>
+    <div class="row noprint" style="margin-top:14px">
+      <button class="btn ghost small" onclick="window.print()">Print this</button>
+      <button class="btn ghost small" onclick="exportWork()">Save my work to a file</button>
+      <button class="btn ghost small" onclick="wipe()">Erase everything</button>
+    </div>
+  </div>
+  <div class="card noprint">
+    <h2>Names</h2>
+    <label class="fld">Younger learner <span class="saved"></span></label>
+    <input type="text" value="${esc(S.names.kid)}" oninput="S.names.kid = this.value; save()">
+    <label class="fld">Older learner <span class="saved"></span></label>
+    <input type="text" value="${esc(S.names.col)}" oninput="S.names.col = this.value; save()">
+    <div class="meta" style="margin-top:8px">Everything lives in this browser. Nothing is uploaded anywhere.</div>
+  </div>
+  <div class="card">
+    <h2>Everything ${esc(S.names[S.level])} has written</h2>
+    ${work || '<div class="meta">Nothing saved yet for this learner.</div>'}
+  </div>`;
+}
+
+function exportWork(){
+  const out = [`14-Day Descriptive Writing — ${S.names[S.level]} (${lvl().label})`, ''];
+  DAYS.forEach(d => {
+    const desc = get(`d${d.n}.${S.level}.describe`), p = get(`d${d.n}.${S.level}.para`);
+    const fixes = [0,1,2].map(i => get(`d${d.n}.${S.level}.fix${i}`)).filter(Boolean);
+    if (!desc && !p && !fixes.length) return;
+    out.push(`--- Day ${d.n}: ${d.title} ---`);
+    if (desc) out.push(desc, '');
+    if (p) out.push(p, '');
+    if (fixes.length) out.push('Upgraded sentences:', ...fixes.map(f => '  ' + f), '');
+  });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([out.join('\n')], {type:'text/plain'}));
+  a.download = `descriptive-writing-${S.level}.txt`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+function wipe(){
+  if (!confirm('Erase all saved work for both learners? This cannot be undone.')) return;
+  S = blank(); localStorage.removeItem(KEY); render();
+}
+
+/* ---------------------------------------------------------------
+   SHELL
+   --------------------------------------------------------------- */
+const TABS = [
+  {k:'today', label:'Today', view:viewToday},
+  {k:'plan', label:'14-day plan', view:viewPlan},
+  {k:'words', label:'Word bank', view:viewWords},
+  {k:'packet', label:'Print packet', view:viewPacket},
+  {k:'progress', label:'Progress', view:viewProgress}
+];
+let tab = 'today';
+
+function go(n, t){ S.day = Math.min(14, Math.max(1, n)); if (t) tab = t; save(); render(); window.scrollTo(0, 0); }
+function setLevel(id){ S.level = id; save(); render(); }
+function toggleDone(k){ S.done[k] = !S.done[k]; save(); render(); }
+function jumpWord(w){
+  const i = WORDS.findIndex(x => x.w === w);
+  if (i < 0) return;
+  const base = ((S.day - 1) * 3) % WORDS.length;
+  set('rot.word', ((i - base) % WORDS.length + WORDS.length) % WORDS.length);
+  render();
+}
+function render(){
+  document.getElementById('tabs').innerHTML = TABS.map(t =>
+    `<button class="${tab === t.k ? 'on' : ''}" onclick="tab='${t.k}'; render(); window.scrollTo(0,0)">${t.label}</button>`).join('');
+  document.getElementById('view').innerHTML = (TABS.find(t => t.k === tab) || TABS[0]).view();
+  Object.keys(timers).forEach(paintTimer);
+}
+render();
+</script>
+</body>
+</html>

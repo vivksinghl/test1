@@ -1,12 +1,27 @@
-from flask import Flask
+"""Serves the 14-day descriptive writing coach.
 
-app = Flask(__name__)
+The app itself is one self-contained file (static/index.html) with no
+network calls, so it also works by opening that file directly in a
+browser — this server is just a convenience.
+"""
+from pathlib import Path
+
+from flask import Flask, send_from_directory
+
+STATIC = Path(__file__).parent / "static"
+
+app = Flask(__name__, static_folder=None)
 
 
 @app.route("/")
-def hello_world():
-  return "<p>Hello, World!</p>"
+def index():
+    return send_from_directory(STATIC, "index.html")
+
+
+@app.route("/<path:filename>")
+def asset(filename):
+    return send_from_directory(STATIC, filename)
 
 
 if __name__ == "__main__":
-  app.run(host='0.0.0.0', debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True)
