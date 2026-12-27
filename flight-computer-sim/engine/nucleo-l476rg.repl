@@ -1,0 +1,287 @@
+// NUCLEO-L476RG with the flight computer's modules.
+// CPU, NVIC, SysTick and memory are Renode's own models. Everything in FlightLab is in models/.
+// Addresses and interrupt numbers: RM0351 and stm32l476xx.h.
+
+nvic: IRQControllers.NVIC @ sysbus 0xE000E000
+    priorityMask: 0xF0
+    systickFrequency: 4000000
+    IRQ -> cpu@0
+
+cpu: CPU.CortexM @ sysbus
+    cpuType: "cortex-m4f"
+    nvic: nvic
+    PerformanceInMips: 80
+
+dwt: Miscellaneous.DWT @ sysbus 0xE0001000
+    frequency: 80000000
+
+flash: Memory.MappedMemory @ sysbus 0x08000000
+    size: 0x100000
+sram1: Memory.MappedMemory @ sysbus 0x20000000
+    size: 0x18000
+sram2: Memory.MappedMemory @ sysbus 0x10000000
+    size: 0x8000
+
+world: FlightLab.World @ none
+
+rcc: FlightLab.L4Rcc @ sysbus 0x40021000
+    world: world
+    nvic: nvic
+pwr: FlightLab.L4Pwr @ sysbus 0x40007000
+    world: world
+    rcc: rcc
+flashController: FlightLab.L4Flash @ sysbus 0x40022000
+    world: world
+    rcc: rcc
+
+gpioA: FlightLab.L4Gpio @ sysbus 0x48000000
+    world: world
+    rcc: rcc
+    name: "GPIOA"
+    gate: 0
+    modeReset: 0xABFFFFFF
+    pullReset: 0x64000000
+gpioB: FlightLab.L4Gpio @ sysbus 0x48000400
+    world: world
+    rcc: rcc
+    name: "GPIOB"
+    gate: 1
+    modeReset: 0xFFFFFEBF
+    pullReset: 0x00000100
+gpioC: FlightLab.L4Gpio @ sysbus 0x48000800
+    world: world
+    rcc: rcc
+    name: "GPIOC"
+    gate: 2
+    modeReset: 0xFFFFFFFF
+gpioD: FlightLab.L4Gpio @ sysbus 0x48000C00
+    world: world
+    rcc: rcc
+    name: "GPIOD"
+    gate: 3
+    modeReset: 0xFFFFFFFF
+gpioH: FlightLab.L4Gpio @ sysbus 0x48001C00
+    world: world
+    rcc: rcc
+    name: "GPIOH"
+    gate: 7
+    modeReset: 0x0000000F
+board: FlightLab.NucleoBoard @ none
+    world: world
+    portA: gpioA
+    portC: gpioC
+
+usart1: FlightLab.L4Usart @ sysbus 0x40013800
+    world: world
+    rcc: rcc
+    port: gpioA
+    name: "USART1"
+    portName: "A"
+    tx: 9
+    rx: 10
+    function: 7
+    enableRegister: 0x60
+    bit: 14
+    clockShift: 0
+    apb2: true
+    IRQ -> nvic@37
+usart2: FlightLab.L4Usart @ sysbus 0x40004400
+    world: world
+    rcc: rcc
+    port: gpioA
+    name: "USART2"
+    portName: "A"
+    tx: 2
+    rx: 3
+    function: 7
+    enableRegister: 0x58
+    bit: 17
+    clockShift: 2
+    IRQ -> nvic@38
+i2c1: FlightLab.L4I2c @ sysbus 0x40005400
+    world: world
+    rcc: rcc
+    port: gpioB
+    EventInterrupt -> nvic@31
+    ErrorInterrupt -> nvic@32
+spi2: FlightLab.L4Spi @ sysbus 0x40003800
+    world: world
+    rcc: rcc
+    port: gpioB
+    IRQ -> nvic@36
+
+tim2: FlightLab.L4Timer @ sysbus 0x40000000
+    world: world
+    rcc: rcc
+    name: "TIM2"
+    bit: 0
+    wide: true
+    IRQ -> nvic@28
+tim3: FlightLab.L4Timer @ sysbus 0x40000400
+    world: world
+    rcc: rcc
+    name: "TIM3"
+    bit: 1
+    IRQ -> nvic@29
+tim4: FlightLab.L4Timer @ sysbus 0x40000800
+    world: world
+    rcc: rcc
+    name: "TIM4"
+    bit: 2
+    IRQ -> nvic@30
+tim5: FlightLab.L4Timer @ sysbus 0x40000C00
+    world: world
+    rcc: rcc
+    name: "TIM5"
+    bit: 3
+    wide: true
+    IRQ -> nvic@50
+tim6: FlightLab.L4Timer @ sysbus 0x40001000
+    world: world
+    rcc: rcc
+    name: "TIM6"
+    bit: 4
+    IRQ -> nvic@54
+tim7: FlightLab.L4Timer @ sysbus 0x40001400
+    world: world
+    rcc: rcc
+    name: "TIM7"
+    bit: 5
+    IRQ -> nvic@55
+
+mpu6050: FlightLab.Mpu6050 @ none
+    world: world
+    bus: i2c1
+bmp280: FlightLab.Bmp280 @ none
+    world: world
+    bus: i2c1
+gps: FlightLab.Atgm336h @ none
+    world: world
+    uart: usart1
+sd: FlightLab.SdCard @ none
+    world: world
+    bus: spi2
+    port: gpioB
+servo: FlightLab.Sg90 @ none
+    world: world
+    timer: tim3
+    port: gpioC
+stlink: FlightLab.StLinkConsole @ none
+    world: world
+    uart: usart2
+
+// Real peripherals of this chip that are not simulated. Touching one raises a visible error.
+xLCD: FlightLab.Unsupported @ sysbus 0x40002400
+    world: world
+    name: "LCD"
+xRTC: FlightLab.Unsupported @ sysbus 0x40002800
+    world: world
+    name: "RTC"
+xWWDG: FlightLab.Unsupported @ sysbus 0x40002C00
+    world: world
+    name: "WWDG"
+xIWDG: FlightLab.Unsupported @ sysbus 0x40003000
+    world: world
+    name: "IWDG"
+xSPI3: FlightLab.Unsupported @ sysbus 0x40003C00
+    world: world
+    name: "SPI3"
+xUSART3: FlightLab.Unsupported @ sysbus 0x40004800
+    world: world
+    name: "USART3"
+xUART4: FlightLab.Unsupported @ sysbus 0x40004C00
+    world: world
+    name: "UART4"
+xUART5: FlightLab.Unsupported @ sysbus 0x40005000
+    world: world
+    name: "UART5"
+xI2C2: FlightLab.Unsupported @ sysbus 0x40005800
+    world: world
+    name: "I2C2"
+xI2C3: FlightLab.Unsupported @ sysbus 0x40005C00
+    world: world
+    name: "I2C3"
+xCAN1: FlightLab.Unsupported @ sysbus 0x40006400
+    world: world
+    name: "CAN1"
+xDAC1: FlightLab.Unsupported @ sysbus 0x40007400
+    world: world
+    name: "DAC1"
+xOPAMP: FlightLab.Unsupported @ sysbus 0x40007800
+    world: world
+    name: "OPAMP"
+xLPTIM1: FlightLab.Unsupported @ sysbus 0x40007C00
+    world: world
+    name: "LPTIM1"
+xLPUART1: FlightLab.Unsupported @ sysbus 0x40008000
+    world: world
+    name: "LPUART1"
+xSWPMI1: FlightLab.Unsupported @ sysbus 0x40008800
+    world: world
+    name: "SWPMI1"
+xLPTIM2: FlightLab.Unsupported @ sysbus 0x40009400
+    world: world
+    name: "LPTIM2"
+xSYSCFG: FlightLab.Unsupported @ sysbus 0x40010000
+    world: world
+    name: "SYSCFG"
+xEXTI: FlightLab.Unsupported @ sysbus 0x40010400
+    world: world
+    name: "EXTI"
+xSDMMC1: FlightLab.Unsupported @ sysbus 0x40012800
+    world: world
+    name: "SDMMC1"
+xTIM1: FlightLab.Unsupported @ sysbus 0x40012C00
+    world: world
+    name: "TIM1"
+xSPI1: FlightLab.Unsupported @ sysbus 0x40013000
+    world: world
+    name: "SPI1"
+xTIM8: FlightLab.Unsupported @ sysbus 0x40013400
+    world: world
+    name: "TIM8"
+xTIM15: FlightLab.Unsupported @ sysbus 0x40014000
+    world: world
+    name: "TIM15"
+xTIM16: FlightLab.Unsupported @ sysbus 0x40014400
+    world: world
+    name: "TIM16"
+xTIM17: FlightLab.Unsupported @ sysbus 0x40014800
+    world: world
+    name: "TIM17"
+xSAI1: FlightLab.Unsupported @ sysbus 0x40015400
+    world: world
+    name: "SAI1"
+xSAI2: FlightLab.Unsupported @ sysbus 0x40015800
+    world: world
+    name: "SAI2"
+xDFSDM1: FlightLab.Unsupported @ sysbus 0x40016000
+    world: world
+    name: "DFSDM1"
+xDMA1: FlightLab.Unsupported @ sysbus 0x40020000
+    world: world
+    name: "DMA1"
+xDMA2: FlightLab.Unsupported @ sysbus 0x40020400
+    world: world
+    name: "DMA2"
+xCRC: FlightLab.Unsupported @ sysbus 0x40023000
+    world: world
+    name: "CRC"
+xTSC: FlightLab.Unsupported @ sysbus 0x40024000
+    world: world
+    name: "TSC"
+xGPIOE: FlightLab.Unsupported @ sysbus 0x48001000
+    world: world
+    name: "GPIOE"
+xGPIOF: FlightLab.Unsupported @ sysbus 0x48001400
+    world: world
+    name: "GPIOF"
+xGPIOG: FlightLab.Unsupported @ sysbus 0x48001800
+    world: world
+    name: "GPIOG"
+xADC: FlightLab.Unsupported @ sysbus 0x50040000
+    world: world
+    name: "ADC"
+xRNG: FlightLab.Unsupported @ sysbus 0x50060800
+    world: world
+    name: "RNG"

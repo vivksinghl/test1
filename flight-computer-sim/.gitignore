@@ -1,0 +1,11 @@
+# The parent repo ignores lib/ (Python template); keep ours tracked.
+!lib/
+node_modules/
+# Downloaded toolchain, your edited project, SD image and settings
+.tools/
+workspace/
+web/dist/
+test-results/
+firmware/build/
+.env
+.DS_Store
