@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loft</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><ellipse cx='16' cy='13' rx='10' ry='12' fill='%23ff5d73'/><path d='M13 25h6l-3-3z' fill='%23ff5d73'/></svg>">
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="hud" hidden>
+  <div class="left"><b id="score">0</b><span id="mult"></span></div>
+  <div class="mid" id="mid"></div>
+  <div class="right" id="hearts"></div>
+</div>
+<div id="pops"></div>
+<div id="banner" role="status"></div>
+<div id="notice" role="status"></div>
+
+<section id="welcome" class="panel">
+  <h1>Loft</h1>
+  <p>Stand up, step back, and keep the balloons off the grass.</p>
+  <button id="start" class="primary">Turn on the camera</button>
+  <p class="small">Video is processed on this PC and never saved or sent anywhere.</p>
+  <p id="error" class="error" role="alert"></p>
+</section>
+
+<section id="lobby" hidden>
+  <h2 id="lobby-title"></h2>
+  <p id="lobby-hint"></p>
+  <ul id="cast"></ul>
+</section>
+<section id="over" hidden><h2 id="over-title"></h2><p id="over-sub"></p></section>
+<div id="cards"></div>
+
+<div id="preview" hidden><canvas width="320" height="180"></canvas><p id="framing"></p></div>
+<button id="gear" hidden aria-label="Settings">Settings <kbd>S</kbd></button>
+
+<dialog id="settings">
+  <form method="dialog">
+    <header><h2>Settings</h2><button aria-label="Close">Done</button></header>
+    <label>Camera <select id="cam"></select></label>
+    <details id="net"><summary>Use a Tapo or other Wi-Fi camera</summary>
+      <p>Run go2rtc on this PC first (see the README). Wi-Fi cameras are slower than USB ones, so run the lag test after connecting.</p>
+      <label>go2rtc address <input id="net-url" value="http://127.0.0.1:1984"></label>
+      <label>Stream name <input id="net-name" value="tapo"></label>
+      <button type="button" id="net-go">Connect</button><p id="net-msg" role="status"></p>
+    </details>
+    <label>Difficulty <select id="diff"><option value="little">Little ones</option><option value="easy">Easy</option><option value="wild">Wild</option></select></label>
+    <label>Players <select id="max"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <label>Tracking <select id="model"><option value="auto">Automatic</option><option value="full">Most accurate</option><option value="lite">Fastest</option></select></label>
+    <label class="check"><input type="checkbox" id="sharp"> Sharp motion (short exposure, needs a bright room)</label>
+    <label>Lag to correct for <span><input type="range" id="lag" min="0" max="450" step="5"><output id="lag-out"></output></span></label>
+    <button type="button" id="lag-test">Measure lag automatically</button>
+    <p id="lag-msg" role="status"></p>
+    <pre id="stats"></pre>
+  </form>
+</dialog>
+<div id="flash" hidden><p></p></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/wasm/
+go2rtc.yaml
+go2rtc.exe

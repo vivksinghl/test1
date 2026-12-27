@@ -1,0 +1,13 @@
+# Copy to go2rtc.yaml, fill in your camera, and run go2rtc.exe from this folder.
+# USER/PASS is the "Camera Account" from the Tapo app: Settings > Advanced > Camera Account.
+# It is not your TP-Link login.
+api:
+  listen: "127.0.0.1:1984"
+  origin: "*"              # lets the game page talk to go2rtc
+rtsp:
+  listen: ""               # not needed
+webrtc:
+  listen: ":8555"
+streams:
+  # stream2 is the camera's small stream. It arrives sooner and is sharp enough for tracking.
+  tapo: rtsp://USER:PASS@192.168.1.50:554/stream2
