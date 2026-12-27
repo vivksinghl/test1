@@ -11,6 +11,7 @@
     "start": "./start.sh",
     "build": "vite build",
     "test": "npm run test:unit && npm run test:engine && npm run test:server && npm run test:browser",
+    "report": "node scripts/report.mjs",
     "test:unit": "node --test tests/unit/*.test.js",
     "test:engine": "node --test --test-concurrency=2 tests/engine/*.test.js",
     "test:server": "node --test tests/server/*.test.js",

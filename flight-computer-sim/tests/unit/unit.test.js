@@ -93,3 +93,8 @@ test('project files cannot escape the workspace', () => {
   assert.notEqual(p.read('src/main.cpp'), 'changed');
   fs.rmSync(ws, { recursive: true });
 });
+
+test('the lockfile includes build binaries for Apple Silicon as well as Linux', () => {
+  const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8'));
+  for (const p of ['darwin-arm64', 'linux-x64-gnu']) for (const n of ['@rolldown/binding', 'lightningcss']) assert.ok(lock.packages[`node_modules/${n}-${p}`], `${n}-${p}`);
+});
