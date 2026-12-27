@@ -12,7 +12,7 @@ You need macOS on Apple Silicon or Linux on x86-64, and [Node.js](https://nodejs
 ./start.sh
 ```
 
-The first start downloads about 0.5 GB of tools into `.tools/`, checks their SHA-256 sums, and opens http://localhost:4760. Nothing is installed elsewhere on your computer. Later starts take a few seconds.
+The first start downloads about 450 MB of tools into `.tools/` (1.5 GB unpacked), checks their SHA-256 sums, and opens http://localhost:4760. Nothing is installed elsewhere on your computer. Later starts take a few seconds.
 
 If the port is taken, use `PORT=4800 ./start.sh`. Press Ctrl+C in the terminal to quit.
 
