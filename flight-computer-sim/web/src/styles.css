@@ -113,3 +113,10 @@ dl > div { display: flex; justify-content: space-between; gap: 12px; padding: 2p
 }
 @media (max-width: 620px) { .small-code { grid-template-columns: 1fr; grid-template-rows: 150px 1fr; } }
 @media (prefers-reduced-motion: no-preference) { button { transition: background .12s, border-color .12s; } }
+
+.deploy { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 40px); overflow: auto; padding: 18px 20px; background: var(--surface); color: var(--text); border: 1px solid #3a4d63; border-radius: 10px; }
+.deploy::backdrop { background: #060a10b0; }
+.deploy h2 { font-size: 17px; } .deploy h3 { font-size: 13px; margin: 16px 0 5px; } .deploy > p { margin-top: 6px; }
+.deploy li { padding: 2px 0; } .deploy .checks li { display: grid; grid-template-columns: 62px 1fr; }
+.deploy .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.deploy .log { background: var(--field); border-radius: 6px; margin-top: 8px; }

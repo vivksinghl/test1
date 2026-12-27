@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Group, Panel, Separator, useDefaultLayout } from 'react-resizable-panels';
 import { api, download } from './api.js';
 import Console from './Console.jsx';
+import Deploy from './Deploy.jsx';
 import Editor, { forget, saveAll } from './Editor.jsx';
 import Explorer from './Explorer.jsx';
 import Inspector, { useTick } from './Inspector.jsx';
@@ -74,6 +75,7 @@ function TopBar() {
         ['Known-good firmware', 'Runs the supplied build. Your code is not changed.', () => control('known-good')],
         ['Starter code', 'Puts the original files back and keeps a backup of yours.', restore],
       ]} />
+      <button disabled={!connected} onClick={() => set({ deployOpen: true })}>Deploy</button>
       <Menu label="Export" disabled={!fw} items={[['ELF', 'For a debugger or STM32CubeProgrammer', () => download('/firmware/elf')], ['BIN', 'To copy onto the NUCLEO drive', () => download('/firmware/bin')]]} />
       <span className="spacer" />
       <span className={`state ${tone}`} role="status">{connected ? text : 'Disconnected'}</span>
@@ -169,6 +171,7 @@ export default function App() {
       <TopBar />
       <Problems />
       {loaded ? <><QuickStart />{small ? <Small /> : <Desktop />}</> : <p className="empty">Connecting to the lab server on this computer.</p>}
+      <Deploy onBuild={build} />
       <Notice />
     </div>
   );

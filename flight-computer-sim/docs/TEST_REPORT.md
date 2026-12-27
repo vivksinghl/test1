@@ -1,8 +1,8 @@
 # Test report
 
-Written by `npm run report` on 2026-12-27, on Linux x64 with Node v22.24.0, on top of commit 447fe79.
+Written by `npm run report` on 2026-12-27, on Linux x64 with Node v22.24.0, on top of commit de2b2d2.
 
-**15 of 15 requirements pass** (100%). Failed, blocked and unrun requirements count against the total. This measures the simulator against datasheets, published tables and itself. No physical board was involved.
+**16 of 16 requirements pass** (100%). Failed, blocked and unrun requirements count against the total. This measures the simulator against datasheets, published tables and itself. No physical board was involved.
 
 ## Requirements
 
@@ -23,10 +23,11 @@ Written by `npm run report` on 2026-12-27, on Linux x64 with Node v22.24.0, on t
 | T13 | Seeded run repeats | Identical UART and SD output for the same seed | 1 of 1 checks passed | pass | `npm run test:engine` |
 | T14 | Project and settings persist | Same files, settings and ELF after a restart | 1 of 1 checks passed | pass | `npm run test:server` |
 | T15 | Scenario save and replay | Same settings and same telemetry on two replays | 1 of 1 checks passed | pass | `npm run test:server` |
+| T16 | Deploy to the board | A stand-in board receives the simulated file byte for byte; success is claimed only when the board prints that build ID | 6 of 6 checks passed | pass | `npm run test:server`, `npm run test:browser` |
 
 ## Every check
 
-### Unit: 9 of 9 passed in 3 s
+### Unit: 9 of 9 passed in 2 s
 
 Source: `tests/unit`
 
@@ -40,7 +41,7 @@ Source: `tests/unit`
 - pass: project files cannot escape the workspace
 - pass: the lockfile includes build binaries for Apple Silicon as well as Linux
 
-### Engine: 26 of 26 passed in 53 s
+### Engine: 26 of 26 passed in 27 s
 
 Source: `tests/engine`
 
@@ -71,10 +72,15 @@ Source: `tests/engine`
 - pass: T13 a seeded, noisy scenario repeats bit for bit
 - pass: noise has the configured size
 
-### Server: 13 of 13 passed in 59 s
+### Server: 18 of 18 passed in 34 s
 
 Source: `tests/server`
 
+- pass: T16 the board receives exactly the simulated file, and its build ID confirms it
+- pass: T16 a refused file is reported with the board’s own reason
+- pass: T16 a silent board is never called a success
+- pass: T16 other boards, other drives and invented paths are refused
+- pass: T16 changed or broken code cannot be deployed, and settings change the wiring list
 - pass: first start: known-good firmware runs without any action
 - pass: T11 stop goes back to t = 0 and stays there until run
 - pass: T09 editing C++ gives a new ELF and changed behaviour
@@ -89,27 +95,28 @@ Source: `tests/server`
 - pass: a build can be cancelled
 - pass: a crashed emulator is reported and can be restarted
 
-### Browser: 20 of 20 passed in 54 s
+### Browser: 21 of 21 passed in 44 s
 
 Source: `tests/browser`
 
-- pass: restore starter code asks first, then puts the original files back
-- pass: first start shows the project, bench, inspector and live output with no action
-- pass: T08 moving the camera changes no pose, sensor or servo value
 - pass: files can be created, renamed and deleted
-- pass: typing a pitch tilts the bench, moves the servo, and the drawing agrees
+- pass: first start shows the project, bench, inspector and live output with no action
 - pass: pause, run and stop
-- pass: out-of-range and non-numeric input is refused with a reason
+- pass: T08 moving the camera changes no pose, sensor or servo value
 - pass: telemetry charts, SD files, exports and scenarios
+- pass: typing a pitch tilts the bench, moves the servo, and the drawing agrees
+- pass: out-of-range and non-numeric input is refused with a reason
 - pass: losing the server is obvious, and the page recovers when it returns
 - pass: dragging the gizmo tilts and moves the bench
-- pass: layout holds at 1280 × 720
 - pass: clicking a part on the bench opens its properties
-- pass: layout holds at 1440 × 900
-- pass: layout holds at 1920 × 1080
 - pass: a fault set in the inspector shows in firmware and clears again
-- pass: layout holds at 820 × 1100
-- pass: layout holds at 390 × 844
+- pass: T16 deploy finds the board, copies the tested build and shows what the board answers
 - pass: T09 edit C++, build and run, and the servo behaves differently
+- pass: layout holds at 1280 × 720
+- pass: layout holds at 1440 × 900
 - pass: T10 a syntax error stops the run and its message opens the line
+- pass: layout holds at 1920 × 1080
+- pass: layout holds at 820 × 1100
 - pass: clangd reports the mistake while typing and completes names
+- pass: layout holds at 390 × 844
+- pass: restore starter code asks first, then puts the original files back

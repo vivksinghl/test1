@@ -3,6 +3,7 @@ import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
 import path from 'node:path';
 import { Builder, buildId, sha256 } from './builder.js';
+import { deploy, describe } from './deploy.js';
 import { Engine } from './engine.js';
 import { formatCard, listFiles, readFile } from './fat32.js';
 import { checkManifest } from './manifest.js';
@@ -38,6 +39,7 @@ export class Lab extends EventEmitter {
     this.initial = { ...this.settings };
     this.scenario = null;
     this.firmware = null;
+    this.#forgetEvidence();
     this.queue = Promise.resolve();
   }
 
@@ -116,7 +118,21 @@ export class Lab extends EventEmitter {
     this.#publish();
   }
 
+  /** What the current firmware has shown since power-on. Deploying looks at this. */
+  #forgetEvidence() { this.evidence = { output: false, identified: false, parts: null, unsupported: new Set(), tail: '' }; }
+
+  #observe(m) {
+    const e = this.evidence;
+    if (m.type === 'diagnostic' && /not simulated|not supported/i.test(m.message)) e.unsupported.add(m.message);
+    if (m.type !== 'uart') return;
+    e.output = true;
+    e.tail = (e.tail + m.text).slice(-2000);
+    if (this.firmware && e.tail.includes(this.firmware.buildId.slice(0, 12))) e.identified = true;
+    e.parts = [...e.tail.matchAll(/ ok=([01]{4})\r/g)].at(-1)?.[1] ?? e.parts;
+  }
+
   #fromEngine(m) {
+    this.#observe(m);
     if (m.type === 'state') this.time = m.t;
     if (m.type === 'setting') { this.settings[m.key] = m.value; this.#record(m.t ?? this.time, { [m.key]: m.value }); }
     if (m.type === 'scenario' && this.scenario) { this.scenario = { ...this.scenario, state: 'finished' }; this.#publish(); }
@@ -137,6 +153,7 @@ export class Lab extends EventEmitter {
   }
 
   #powerCycled() {
+    this.#forgetEvidence();
     this.history = [];
     this.initial = { ...this.settings };
     this.scenario = null;
@@ -205,6 +222,7 @@ export class Lab extends EventEmitter {
 
   /** Compiles the project. Only a successful, brand-new ELF is ever started. */
   build({ run = true } = {}) {
+    if (this.deploying) throw new HttpError(409, 'Wait until the board has been programmed');
     if (this.building) throw new HttpError(409, 'A build is already running');
     this.building = true;
     return this.#serial(async () => {
@@ -241,6 +259,14 @@ export class Lab extends EventEmitter {
         this.#publish();
       }
     });
+  }
+
+  deployment() { return describe(this); }
+
+  async deploy(drive) {
+    if (this.deploying) throw new HttpError(409, 'Already copying to the board');
+    this.deploying = true;
+    try { return await deploy(this, drive, (text) => this.send({ type: 'deploy', text })); } finally { this.deploying = false; }
   }
 
   cancelBuild() { this.builder.cancel(); }

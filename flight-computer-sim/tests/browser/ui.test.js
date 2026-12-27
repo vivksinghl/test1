@@ -1,4 +1,6 @@
 // The app in a real browser, against the real emulator and compiler.
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 
 const post = (page, path, data = {}) => page.request.post(`/api${path}`, { data });
@@ -221,6 +223,26 @@ test('losing the server is obvious, and the page recovers when it returns', asyn
   await page.evaluate(() => { window.WebSocket = window.RealSocket; });
   await expect(page.locator('.banner')).toHaveCount(0, { timeout: 15_000 });
   await expect(page.getByRole('button', { name: 'Build & Run' })).toBeEnabled();
+});
+
+test('T16 deploy finds the board, copies the tested build and shows what the board answers', async ({ page }) => {
+  await post(page, '/build');
+  await expect(page.getByRole('status').first()).toHaveText('Running', { timeout: 30_000 });
+  await page.waitForTimeout(3000);
+  await page.getByRole('button', { name: 'Deploy', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Deploy to the board' });
+  await expect(dialog).toContainText('No board found');
+  await expect(dialog.getByRole('button', { name: 'Deploy', exact: true })).toBeDisabled();
+  const drives = process.env.FCS_TEST_DRIVES;
+  const fake = spawn('python3', [fileURLToPath(new URL('../fake-board.py', import.meta.url)), drives, `${drives}-serial`, 'good']);
+  try {
+    await expect(dialog).toContainText('NODE_L476RG is connected');
+    await page.screenshot({ path: 'test-results/deploy.png' });
+    await dialog.getByRole('button', { name: 'Deploy', exact: true }).click();
+    await expect(dialog).toContainText('Your code is running on NODE_L476RG', { timeout: 20_000 });
+    await expect(dialog).toContainText('[FAULT] BMP280');
+    await page.screenshot({ path: 'test-results/deployed.png' });
+  } finally { fake.kill(); }
 });
 
 for (const [w, h] of [[1280, 720], [1440, 900], [1920, 1080], [820, 1100], [390, 844]]) {

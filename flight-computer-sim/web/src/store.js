@@ -70,6 +70,7 @@ function receive(m) {
     case 'status': set({ status: m }); break;
     case 'settings': set((s) => ({ settings: { ...s.settings, ...m.values } })); break;
     case 'setting': set((s) => ({ settings: { ...s.settings, [m.key]: m.value } })); break;
+    case 'deploy': set({ deployStep: m.text }); break;
     case 'scenarios': set({ scenarios: m.list }); break;
     case 'diagnostic': set((s) => ({ diagnostics: [...s.diagnostics, m].slice(-100) })); break;
     case 'power-cycle': clearRun(); break;

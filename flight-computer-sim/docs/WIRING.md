@@ -37,7 +37,7 @@ Power off before every wiring change.
 
 1. Read the labels on each module. Boards sold under the same name differ in pin order.
 2. microSD module: if it carries a voltage regulator (a small three-legged part), power it from 5 V. Otherwise use 3.3 V. Then measure MISO and check that it never exceeds 3.3 V.
-3. With only the NUCLEO on USB, export the BIN and copy it onto the NUCLEO drive. Open the serial port at 115200 baud. Expect `[BOOT] Flight computer, NUCLEO-L476RG` followed by faults for each missing part.
+3. With only the NUCLEO on USB, press Deploy in the app. Expect `[BOOT] Flight computer, NUCLEO-L476RG` followed by faults for each missing part.
 4. Add the MPU6050. Expect `[OK] MPU6050 at 0x68`. If it reports a different WHO_AM_I value, the chip is a relative of the MPU6050.
 5. Lay the bench flat. Expect pitch and roll within a few degrees. Lift the front and check that pitch goes **positive**. If not, the module is mounted differently and the axes in `firmware/src/imu.cpp` need changing.
 6. Add the BMP280. Expect `[OK] BMP280 at 0x76, chip ID=0x58`. ID 0x60 means it is a BME280. If nothing is found, try 0x77.

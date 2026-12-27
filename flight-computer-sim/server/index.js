@@ -65,6 +65,8 @@ export async function serve({ port = 4760, workspace = path.join(ROOT, 'workspac
       case 'GET /sd': return lab.sdFiles();
       case 'GET /sd/file': { const name = q.get('name') ?? ''; return download(res, name, await lab.sdFile(name)); }
       case 'POST /sd/format': await lab.sdFormat(); return {};
+      case 'GET /deploy': return lab.deployment();
+      case 'POST /deploy': return lab.deploy((await body(req)).drive);
       case 'GET /firmware/elf':
       case 'GET /firmware/bin': {
         if (!lab.firmware) throw new HttpError(404, 'No firmware has been built');

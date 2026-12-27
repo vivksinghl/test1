@@ -43,6 +43,10 @@ flowchart LR
 5. Firmware writes a timer compare register. The timer model reports the pulse width, and the servo model turns its shaft towards the matching angle.
 6. The browser draws that shaft angle.
 
+## From simulator to board
+
+`server/deploy.js` copies the BIN to the ST-LINK's USB drive and listens on its serial port. It accepts only a drive that identifies itself as an L476RG. It reports success only when the board prints the build ID of the file it sent.
+
 ## Files
 
 | Path | Holds |

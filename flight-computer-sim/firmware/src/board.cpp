@@ -53,7 +53,29 @@ static void pins(GPIO_TypeDef* port, uint32_t mask, uint32_t mode, uint32_t pull
   HAL_GPIO_Init(port, &g);
 }
 
+// A reset in the middle of a read leaves the sensor powered and still holding SDA low.
+// Up to nine clock pulses let it finish its byte, then a STOP frees the bus.
+static void releaseI2cBus() {
+  HAL_GPIO_WritePin(SENSOR_I2C_PORT, SENSOR_I2C_SCL_PIN | SENSOR_I2C_SDA_PIN, GPIO_PIN_SET);
+  pins(SENSOR_I2C_PORT, SENSOR_I2C_SCL_PIN | SENSOR_I2C_SDA_PIN, GPIO_MODE_OUTPUT_OD, GPIO_PULLUP, 0);
+  auto wait = [] { for (volatile int i = 0; i < 100; i = i + 1) { } };   // at least 5 us
+  auto set = [&](uint32_t pin, GPIO_PinState level) { HAL_GPIO_WritePin(SENSOR_I2C_PORT, pin, level); wait(); };
+  wait();
+  for (int i = 0; i < 9 && HAL_GPIO_ReadPin(SENSOR_I2C_PORT, SENSOR_I2C_SDA_PIN) == GPIO_PIN_RESET; i++) {
+    set(SENSOR_I2C_SCL_PIN, GPIO_PIN_RESET);
+    set(SENSOR_I2C_SCL_PIN, GPIO_PIN_SET);
+  }
+  set(SENSOR_I2C_SCL_PIN, GPIO_PIN_RESET);
+  set(SENSOR_I2C_SDA_PIN, GPIO_PIN_RESET);
+  set(SENSOR_I2C_SCL_PIN, GPIO_PIN_SET);
+  set(SENSOR_I2C_SDA_PIN, GPIO_PIN_SET);
+  // The GY-521 and BMP280 boards carry the real pull-up resistors. The weak internal
+  // ones only keep the lines from floating when no module is connected.
+  pins(SENSOR_I2C_PORT, SENSOR_I2C_SCL_PIN | SENSOR_I2C_SDA_PIN, GPIO_MODE_AF_OD, GPIO_PULLUP, SENSOR_I2C_AF);
+}
+
 static void initI2c() {
+  releaseI2cBus();
   i2c.Instance = SENSOR_I2C;
   i2c.Init.Timing = 0x00702991;   // 400 kHz from 80 MHz PCLK1
   i2c.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
@@ -140,8 +162,6 @@ void init() {
   pins(LED_PORT, LED_PIN, GPIO_MODE_OUTPUT_PP, GPIO_NOPULL, 0);
   pins(DEBUG_PORT, DEBUG_PINS, GPIO_MODE_AF_PP, GPIO_NOPULL, DEBUG_AF);
   pins(GPS_PORT, GPS_PINS, GPIO_MODE_AF_PP, GPIO_PULLUP, GPS_AF);
-  // The GY-521 and BMP280 boards carry the I2C pull-up resistors.
-  pins(SENSOR_I2C_PORT, SENSOR_I2C_SCL_PIN | SENSOR_I2C_SDA_PIN, GPIO_MODE_AF_OD, GPIO_NOPULL, SENSOR_I2C_AF);
   HAL_GPIO_WritePin(SD_CS_PORT, SD_CS_PIN, GPIO_PIN_SET);
   pins(SD_CS_PORT, SD_CS_PIN, GPIO_MODE_OUTPUT_PP, GPIO_NOPULL, 0);
   pins(SD_SPI_PORT, SD_SPI_PINS, GPIO_MODE_AF_PP, GPIO_PULLUP, SD_SPI_AF);

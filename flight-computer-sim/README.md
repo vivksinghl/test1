@@ -36,7 +36,16 @@ The strip at the top of the page walks through this.
 | Run the supplied build again, keeping your code | Reset, Known-good firmware |
 | Get the original source back, keeping a backup of yours | Reset, Starter code |
 | Repeat a run | Save this run, under Scenarios |
-| Put the firmware on the board | Export, BIN, then copy it onto the NUCLEO drive |
+| Put your code on the board | Deploy. See below |
+
+### From simulator to board
+
+1. Connect the NUCLEO by its ST-LINK USB port. Follow [the wiring checklist](docs/WIRING.md) the first time.
+2. Press **Deploy**. It checks that your latest code was built and has run here, and lists how the jumpers must be set.
+3. Press **Deploy** in the dialog. The board gets the same file that ran in the simulator, byte for byte, so nothing in your code needs converting.
+4. The board starts and prints its build ID over USB. The app compares it with the simulator's and shows which real parts answered.
+
+macOS may ask whether Terminal may use files on a removable volume. Allow it. If your board does not appear, use Export, BIN and copy the file onto the NUCLEO drive yourself.
 
 In the value table, **Bench** is what is physically true and **Firmware** is what your code measured and printed.
 

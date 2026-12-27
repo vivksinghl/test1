@@ -21,6 +21,7 @@ const REQUIREMENTS = [
   ['T13', 'Seeded run repeats', 'Identical UART and SD output for the same seed'],
   ['T14', 'Project and settings persist', 'Same files, settings and ELF after a restart'],
   ['T15', 'Scenario save and replay', 'Same settings and same telemetry on two replays'],
+  ['T16', 'Deploy to the board', 'A stand-in board receives the simulated file byte for byte; success is claimed only when the board prints that build ID'],
 ];
 const SUITES = [['Unit', 'test:unit', 'tests/unit'], ['Engine', 'test:engine', 'tests/engine'], ['Server', 'test:server', 'tests/server'], ['Browser', 'test:browser', 'tests/browser']];
 

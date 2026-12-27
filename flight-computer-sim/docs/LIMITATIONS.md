@@ -9,6 +9,7 @@ A program that works here is likely to be right about registers, protocols, addr
 - Not emulated: DMA, ADC, DAC, RTC, watchdogs, EXTI interrupts, USB, CAN, TIM1, TIM8 and TIM15 to TIM17. Using one shows a message above the serial output. It does not pretend to work.
 - UART supports 8 data bits, no parity, one stop bit.
 - SPI bytes finish at once. UART and I2C bytes take their proper time.
+- A chip reset in the middle of an I2C transfer never leaves a sensor holding the bus. On the board it can, and the firmware releases the bus at start-up.
 - After an address is refused, the I2C model sends STOP by itself. Check this error path on the real board.
 
 ## Parts
