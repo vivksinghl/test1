@@ -3,5 +3,23 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20.19" }
+  "engines": {
+    "node": ">=20.19"
+  },
+  "description": "Runs real STM32L476 firmware against simulated flight computer hardware",
+  "scripts": {
+    "start": "./start.sh",
+    "build": "vite build",
+    "test": "npm run test:unit && npm run test:engine && npm run test:server && npm run test:browser",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:engine": "node --test --test-concurrency=2 tests/engine/*.test.js",
+    "test:server": "node --test tests/server/*.test.js",
+    "test:browser": "playwright test --config tests/browser/playwright.config.js",
+    "tools": "node scripts/install.mjs",
+    "firmware": "node scripts/prebuild.mjs"
+  },
+  "dependencies": {
+    "ws": "8.23.4",
+    "yaml": "2.9.1"
+  }
 }

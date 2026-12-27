@@ -1,0 +1,8 @@
+{
+  "buildId": "7be53e3e4ef4724b333a59b2834ae88691da26ac",
+  "sha256": "14399f4cb8635f64c8484954cfb328cfec94f13ab1017aa18a68b8e8d687468b",
+  "binSha256": "bfdac4daa05b3a6cea557c4d9eb6d20dda94a8e1de07e5fc989d48abebdf20b7",
+  "sourceHash": "ed32c2c9822a2c473a7d7abb6d10d4d908dfaa04419c7822202b6d19e5dc22a6",
+  "compiler": "xPack GNU Arm Embedded GCC 14.2.1-1.1",
+  "flags": "-DSTM32L476xx -DUSE_HAL_DRIVER -O2 -g -std=c++17 -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard -ffunction-sections -fdata-sections -fno-exceptions -fno-rtti -fno-threadsafe-statics -Wall -Wextra"
+}

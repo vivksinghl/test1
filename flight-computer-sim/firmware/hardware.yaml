@@ -1,0 +1,86 @@
+# Hardware manifest: what is on the bench and how it is connected.
+#
+# The simulator implements exactly this wiring. The backend checks this file on
+# every build and reports conflicts, invalid addresses or wiring it cannot simulate.
+# Pin choices come from ST's documents (UM1724, DS10198 table 17) and stay
+# "proposed" until they have been tried on the physical board.
+version: 1
+board:
+  part: NUCLEO-L476RG (MB1136)
+  mcu: STM32L476RGT6
+  clock: { source: HSI16, sysclk_hz: 80000000, note: "HSE is not fitted by default" }
+  straps:
+    - { name: LD2, pin: PA5, note: "Green LED shares the SPI1 SCK pin, so SPI1 is not used" }
+    - { name: B1, pin: PC13, note: "Blue button, pressed = low" }
+    - { name: SB13/SB14, note: "Connect USART2 to the ST-LINK COM port (factory default)" }
+
+components:
+  - id: mpu6050
+    part: HiLetgo GY-521 (MPU6050)
+    purchased: 3
+    instantiated: 1
+    interface: { bus: I2C1, address: 0x68, alternate_address: 0x69, speed_hz: 400000 }
+    pins: { SCL: { mcu: PB8, af: 4, header: D15 }, SDA: { mcu: PB9, af: 4, header: D14 } }
+    straps: [{ name: AD0, default: low, effect: "low = 0x68, high = 0x69" }]
+    power: { supply: 3V3, note: "On-board regulator; board carries I2C pull-ups to 3.3 V" }
+    unverified: [board revision, pull-up value]
+    model: engine/models/30_Devices.cs
+    status: simulated
+  - id: bmp280
+    part: hiBCTR BMP280
+    purchased: 5
+    instantiated: 1
+    interface: { bus: I2C1, address: 0x76, alternate_address: 0x77, speed_hz: 400000 }
+    pins: { SCL: { mcu: PB8, af: 4, header: D15 }, SDA: { mcu: PB9, af: 4, header: D14 } }
+    straps: [{ name: SDO, default: low, effect: "low = 0x76, high = 0x77" }]
+    power: { supply: 3V3 }
+    unverified: [SDO default on this breakout, chip is really a BMP280 (ID 0x58) and not a BME280 (0x60)]
+    model: engine/models/30_Devices.cs
+    status: simulated
+  - id: gps
+    part: Teyleten Robot ATGM336H
+    purchased: 2
+    instantiated: 1
+    interface: { bus: USART1, baud: 9600, format: 8N1, protocol: NMEA 0183, rate_hz: 1 }
+    pins: { TX: { mcu: PA9, af: 7, header: D8 }, RX: { mcu: PA10, af: 7, header: D2 } }
+    power: { supply: 3V3 }
+    unverified: [package contents (recorded as "2 shown"), factory baud rate]
+    model: engine/models/30_Devices.cs
+    status: simulated
+  - id: sd
+    part: WWZMDiB microSD module with Patriot LX 32 GB card
+    purchased: 6
+    instantiated: 1
+    interface: { bus: SPI2, mode: 0, speed_hz: 10000000, card: SDHC, filesystem: FAT32 }
+    pins:
+      SCK: { mcu: PB13, af: 5, header: CN10-30 }
+      MISO: { mcu: PB14, af: 5, header: CN10-28 }
+      MOSI: { mcu: PB15, af: 5, header: CN10-26 }
+      CS: { mcu: PB12, af: gpio, header: CN10-16 }
+    power: { supply: "5V if the module has a regulator, otherwise 3V3" }
+    unverified: [regulator and level shifter on this module]
+    model: engine/models/30_Devices.cs
+    status: simulated
+  - id: servo
+    part: Beffkkip SG90
+    purchased: 4
+    instantiated: 1
+    interface: { bus: TIM3, channel: 2, period_us: 20000, min_us: 500, max_us: 2500 }
+    pins: { PWM: { mcu: PC7, af: 2, header: D9 } }
+    power: { supply: "Separate regulated 5 V, 2 A preferred, common ground. Never the 3.3 V rail." }
+    unverified: [pulse range and direction of this servo, 5 V supply]
+    model: engine/models/30_Devices.cs
+    status: simulated
+  - id: console
+    part: ST-LINK virtual COM port (Mini-USB cable)
+    purchased: 1
+    instantiated: 1
+    interface: { bus: USART2, baud: 115200, format: 8N1 }
+    pins: { TX: { mcu: PA2, af: 7, header: D1 }, RX: { mcu: PA3, af: 7, header: D0 } }
+    power: { supply: USB }
+    model: engine/models/30_Devices.cs
+    status: simulated
+
+not_simulated:
+  - { part: BOJACK breadboard and jumper kit, reason: "Connections exist as logical nets only" }
+  - { part: MAIYUM 63/37 solder, reason: "Physical assembly only" }

@@ -25,8 +25,10 @@ bool Barometer::begin() {
   p4_ = le16(c + 12);  p5_ = le16(c + 14);  p6_ = le16(c + 16);
   p7_ = le16(c + 18);  p8_ = le16(c + 20);  p9_ = le16(c + 22);
   if (p1_ == 0) return false;               // would divide by zero below
-  return i2cWrite(BMP280_ADDRESS, CONFIG, 0x00)       // no IIR filter, 0.5 ms standby
-      && i2cWrite(BMP280_ADDRESS, CTRL_MEAS, 0x57);   // temp x2, pressure x16, normal mode
+  if (!i2cWrite(BMP280_ADDRESS, CONFIG, 0x00)) return false;      // no IIR filter, 0.5 ms standby
+  if (!i2cWrite(BMP280_ADDRESS, CTRL_MEAS, 0x57)) return false;   // temp x2, pressure x16, normal mode
+  HAL_Delay(50);   // the first conversion takes up to 43 ms; until then there is no data to read
+  return true;
 }
 
 bool Barometer::read(float& pressurePa, float& temperatureC) {

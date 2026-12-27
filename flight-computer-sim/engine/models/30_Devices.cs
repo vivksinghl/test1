@@ -333,6 +333,7 @@ namespace Antmicro.Renode.Peripherals.FlightLab
             queue.Clear();
             fixAt = 0;
             hadSignal = true;
+            lastSecond = -1;
         }
 
         public override void Tick(double dt)
@@ -656,6 +657,8 @@ namespace Antmicro.Renode.Peripherals.FlightLab
 
         // The shaft stays where it was: a servo has no spring.
         public override void PowerOn() { lastPulse = -1; valid = false; }
+
+        public override void Restart() { PowerOn(); shaft = 90; }
 
         public override void Tick(double dt)
         {

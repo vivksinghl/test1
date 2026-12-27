@@ -41,7 +41,11 @@ namespace Antmicro.Renode.Peripherals.FlightLab
 
         public void Reset() { }
 
+        // This module's supply came on.
         public abstract void PowerOn();
+
+        // The whole bench starts over at t = 0.
+        public virtual void Restart() { PowerOn(); }
 
         public virtual void Tick(double dt) { }
 
@@ -652,7 +656,7 @@ namespace Antmicro.Renode.Peripherals.FlightLab
             ticker.Value = 0;
             random = new Random((int)Get("noise.seed"));
             SnapToTarget();
-            foreach(var device in Devices) { device.PowerOn(); }
+            foreach(var device in Devices) { device.Restart(); }
             machine.Reset();
             SendState();
         }
