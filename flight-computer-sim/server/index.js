@@ -104,7 +104,10 @@ export async function serve({ port = 4760, workspace = path.join(ROOT, 'workspac
     target.handleUpgrade(req, socket, head, (ws) => target.emit('connection', ws));
   });
   stream.on('connection', (ws) => ws.send(JSON.stringify({ v: 1, ...lab.status() })));
-  language.on('connection', (ws) => attachClangd(ws, { projectDir: lab.project.dir, buildDir: path.join(lab.workspace, 'build') }));
+  language.on('connection', async (ws) => {
+    await lab.prepareEditor().catch(() => {});
+    if (ws.readyState === 1) attachClangd(ws, { projectDir: lab.project.dir, buildDir: path.join(lab.workspace, 'build') });
+  });
   lab.on('message', (m) => {
     const text = JSON.stringify(m);
     for (const ws of stream.clients) {

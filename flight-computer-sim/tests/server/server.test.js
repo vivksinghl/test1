@@ -53,6 +53,16 @@ test('first start: known-good firmware runs without any action', async () => {
   assert.ok((await call('GET', '/sd')).some((f) => f.name === 'FLT00000.CSV' && f.size > 500));
 });
 
+test('T11 stop goes back to t = 0 and stays there until run', async () => {
+  const s = await call('POST', '/control', { action: 'stop' });
+  assert.equal(s.running, false);
+  const count = messages.length;
+  await sleep(300);
+  assert.ok(!messages.slice(count).some((m) => m.type === 'uart'));
+  await call('POST', '/control', { action: 'run' });
+  assert.match(await uart(0.5), /\[BOOT\]/);
+});
+
 test('T09 editing C++ gives a new ELF and changed behaviour', async () => {
   const before = (await call('GET', '/bootstrap')).status.firmware;
   await edit('include/app_config.h', '#define SERVO_GAIN            1.0f', '#define SERVO_GAIN            -2.0f');

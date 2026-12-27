@@ -7,6 +7,7 @@ import { tools } from './paths.js';
 export const clangdAvailable = () => fs.existsSync(tools().clangd);
 
 export function attachClangd(ws, { projectDir, buildDir }) {
+  ws.send(JSON.stringify({ jsonrpc: '2.0', method: 'lab/root', params: { root: projectDir } }));
   const t = tools();
   const child = spawn(t.clangd, [
     `--compile-commands-dir=${buildDir}`, `--query-driver=${path.join(t.gcc, 'arm-none-eabi-*')}`,

@@ -32,7 +32,7 @@ export class Builder {
   constructor(buildDir) { this.buildDir = buildDir; this.child = null; }
 
   /** Resolves to { ok, exitCode, diagnostics, elf?, bin?, ... }. Never throws for compiler errors. */
-  async build(sourceDir, onLine) {
+  async build(sourceDir, onLine, { configureOnly = false } = {}) {
     if (this.child) throw new Error('A build is already running');
     const t = tools();
     const started = Date.now();
@@ -65,6 +65,7 @@ export class Builder {
     fs.mkdirSync(this.buildDir, { recursive: true });
     let exitCode = await run(['-S', sourceDir, '-B', this.buildDir, '-G', 'Ninja', '--no-warn-unused-cli',
       `-DCMAKE_TOOLCHAIN_FILE=${path.join(sourceDir, 'cmake', 'arm-none-eabi.cmake')}`, `-DARM_TOOLCHAIN_BIN=${t.gcc}`]);
+    if (configureOnly) return { ok: exitCode === 0 };
     if (exitCode === 0 && !this.cancelled) exitCode = await run(['--build', this.buildDir]);
     if (this.cancelled && exitCode === 0) exitCode = -1;
     const result = { ok: exitCode === 0, exitCode, cancelled: this.cancelled, diagnostics, seconds: (Date.now() - started) / 1000 };

@@ -76,6 +76,12 @@ export class Lab extends EventEmitter {
     });
   }
 
+  /** clangd needs the compiler flags of every file, which CMake writes when it configures. */
+  prepareEditor() {
+    if (fs.existsSync(path.join(this.builder.buildDir, 'compile_commands.json'))) return Promise.resolve();
+    return this.#serial(() => this.builder.build(this.project.dir, () => {}, { configureOnly: true }));
+  }
+
   knownGood() {
     const info = readJson(path.join(PREBUILT, 'build.json'), null);
     const elf = path.join(PREBUILT, 'flight_computer.elf');
@@ -153,6 +159,7 @@ export class Lab extends EventEmitter {
       switch (action) {
         case 'run': return this.#run();
         case 'pause': return this.#pause();
+        case 'stop': await this.#pause(); await this.engine.unschedule(); await this.engine.reset('power'); this.#powerCycled(); return undefined;
         case 'reset-mcu': await this.engine.reset('mcu'); this.send({ type: 'mcu-reset', t: this.time }); return undefined;
         case 'reset-power': await this.engine.unschedule(); await this.engine.reset('power'); this.#powerCycled(); return undefined;
         case 'reset-scene': {
