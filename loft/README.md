@@ -17,7 +17,11 @@ Loft is an original game. It shares the "camera sees you move" idea with console
 
 Pick menu items by holding a hand over them. Keys: `S` settings, `F` full screen, `M` mute, `Esc` menu.
 
-On Mac or Linux: `npm ci && npm run build && npm start`, then open http://localhost:5180.
+## Run it on a Mac
+
+Install Node.js LTS and Google Chrome, then double-click `start-mac.command`. If macOS blocks it, run `bash start-mac.command` from Terminal in this folder. When asked, allow Chrome to use the camera (System Settings > Privacy & Security > Camera). The built-in camera works; so does a USB webcam. Everything from step 4 above is the same.
+
+On Linux: `npm ci && npm run build && npm start`, then open http://localhost:5180 in Chrome.
 
 ### Getting it to feel fast
 
