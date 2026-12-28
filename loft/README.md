@@ -23,6 +23,10 @@ Install Node.js LTS and Google Chrome, then double-click `start-mac.command`. If
 
 On Linux: `npm ci && npm run build && npm start`, then open http://localhost:5180 in Chrome.
 
+## Put it on a website
+
+`npm run build` makes a plain static site in `dist/` that works on any host with `https` (browsers block cameras without it). `.github/workflows/loft-website.yml` publishes it to GitHub Pages from `main` once Pages is set to "GitHub Actions" in the repository settings. Video still stays on each player's own device. Wi-Fi cameras through go2rtc are best used with the local version.
+
 ### Getting it to feel fast
 
 | Do this | Why |

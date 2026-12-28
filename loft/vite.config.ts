@@ -9,6 +9,7 @@ for (const f of ["vision_wasm_module_internal.js", "vision_wasm_module_internal.
 }
 
 export default defineConfig({
+  base: "./", // works from any folder of any site, e.g. name.github.io/loft/
   worker: { format: "es" },
   build: { target: "es2022", chunkSizeWarningLimit: 1200 },
 });
